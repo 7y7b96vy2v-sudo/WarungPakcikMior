@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Warung Pak Cik Mior</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Warung Pak Cik Mior">
+<meta name="application-name" content="Warung Pak Cik Mior">
+<meta property="og:title" content="Warung Pak Cik Mior">
+<meta property="og:description" content="Game Perakaunan Tingkatan 4 — Bab 3">
+<meta property="og:image" content="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8EE;--bg2:#FFF3E0;--panel:#fff;
+  --border:#E8D5B7;--border2:#D4B896;
+  --accent:#E8622A;--accent2:#F4A024;
+  --green:#3DAA5C;--green2:#2D8A48;
+  --red:#D93A2B;--blue:#2B7DC5;--purple:#7B5EA7;
+  --text:#2C1810;--text2:#6B4C35;--text3:#9B7B65;
+  --gold:#F4A024;--sh:rgba(44,24,16,.12);--sh2:rgba(44,24,16,.22);
+  --A:#E8622A;--L:#D93A2B;--E:#7B5EA7;--B:#2B7DC5;--H:#3DAA5C;
+  --AS:#F4A024;--ABS:#E8622A;--LS:#EF6461;--LBS:#D93A2B;
+  --DR:#2B7DC5;--CR:#7B5EA7;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:3000;background:linear-gradient(160deg,#FFF3DC,#FFE4B5,#FFDAA0);display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:20px;}
+#splash.hidden{display:none;}
+.scene{width:100%;max-width:480px;animation:fadeUp .4s ease both;}
+.scene.hidden{display:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeOut{from{opacity:1;}to{opacity:0;transform:translateY(-16px);}}
+.scene.leaving{animation:fadeOut .25s ease both;}
+.slogo{font-family:'Fredoka One',cursive;font-size:clamp(26px,7vw,40px);color:var(--accent);text-shadow:3px 4px 0 rgba(0,0,0,.1);text-align:center;line-height:1.1;margin-bottom:4px;}
+.stag{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-bottom:16px;}
+.ubox{background:#fff;border:2.5px solid var(--border2);border-radius:16px;padding:18px 20px;box-shadow:0 6px 24px var(--sh2);margin-bottom:14px;}
+.ulbl{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:block;text-align:left;}
+.uinput{width:100%;padding:11px 14px;border:2px solid var(--border2);border-radius:10px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s,box-shadow .2s;user-select:text;-webkit-user-select:text;}
+.uinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,98,42,.15);}
+.uinput::placeholder{color:var(--text3);font-weight:600;}
+.avgrid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.avbtn{width:52px;height:52px;border-radius:12px;border:2.5px solid var(--border);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.avbtn:hover{border-color:var(--accent2);background:#FFF8E0;transform:scale(1.1);}
+.avbtn.sel{border-color:var(--accent);background:#FFF0EA;transform:scale(1.12);box-shadow:0 0 0 3px rgba(232,98,42,.25);}
+.bgo{width:100%;padding:14px;border:none;border-radius:12px;font-family:'Fredoka One',cursive;font-size:17px;color:#fff;background:var(--accent);cursor:pointer;box-shadow:0 4px 0 #B33A00;transition:all .15s;margin-top:4px;}
+.bgo:hover{background:#D4531A;transform:translateY(-1px);}
+.bgo:active{transform:translateY(2px);box-shadow:0 2px 0 #B33A00;}
+.bgo:disabled{background:#ccc;box-shadow:0 4px 0 #999;cursor:not-allowed;transform:none;}
+.dscene{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0;}
+.cem{font-size:clamp(60px,14vw,84px);animation:float 3s ease-in-out infinite;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15));line-height:1;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-8px) rotate(2deg);}}
+.bubble{background:#fff;border:2.5px solid var(--border2);border-radius:16px;padding:16px 20px;width:100%;position:relative;box-shadow:0 4px 16px var(--sh);}
+.bubble::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom-color:var(--border2);}
+.bubble::after{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:#fff;}
+.bname{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.btext{font-size:clamp(13px,3.2vw,15px);color:var(--text);font-weight:700;line-height:1.7;}
+.btext .hi{color:var(--accent);font-weight:900;}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.byes{padding:11px 24px;border-radius:10px;border:none;background:var(--green);color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--green2);transition:all .15s;}
+.byes:hover{background:#34974F;}
+.byes:active{transform:translateY(2px);box-shadow:0 1px 0 var(--green2);}
+.bskp{padding:11px 20px;border-radius:10px;background:#F5F5F5;color:var(--text3);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;border:2px solid var(--border2);transition:all .15s;}
+.bskp:hover{background:#eee;}
+.nwrap{padding:10px 0;}
+.nttl{font-family:'Fredoka One',cursive;font-size:18px;color:var(--accent);text-align:center;margin-bottom:12px;}
+.nlist{display:flex;flex-direction:column;gap:7px;}
+.nc{background:#fff;border:2px solid;border-radius:12px;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;opacity:0;transform:translateX(-16px);transition:all .35s ease;}
+.nc.vis{opacity:1;transform:translateX(0);}
+.nc.nA{border-color:var(--A);}.nc.nL{border-color:var(--L);}.nc.nE{border-color:var(--E);}.nc.nB{border-color:var(--B);}.nc.nH{border-color:var(--H);}
+.nl{font-family:'Fredoka One',cursive;font-size:15px;min-width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.nc.nA .nl{background:var(--A);}.nc.nL .nl{background:var(--L);}.nc.nE .nl{background:var(--E);}.nc.nB .nl{background:var(--B);}.nc.nH .nl{background:var(--H);}
+.nh{font-size:12px;font-weight:900;color:var(--text);margin-bottom:2px;}.nb{font-size:11px;color:var(--text2);font-weight:600;line-height:1.5;}
+.nform{background:#FFFBF0;border:2px solid var(--gold);border-radius:10px;padding:10px 14px;text-align:center;font-family:'Fredoka One',cursive;font-size:14px;color:#7A5A00;margin-top:8px;opacity:0;transform:translateY(8px);transition:all .35s ease;}
+.nform.vis{opacity:1;transform:translateY(0);}
+
+/* GAME WRAP */
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 0 60px;display:flex;flex-direction:column;}
+.wh{background:linear-gradient(135deg,#B33A00,#E8622A,#F4A024);padding:14px 16px 18px;position:relative;overflow:hidden;border-bottom:4px solid #8B2500;}
+.wh::after{content:'';position:absolute;bottom:-10px;left:0;right:0;height:20px;background:var(--bg);z-index:2;clip-path:polygon(0 100%,2% 0,4% 100%,6% 0,8% 100%,10% 0,12% 100%,14% 0,16% 100%,18% 0,20% 100%,22% 0,24% 100%,26% 0,28% 100%,30% 0,32% 100%,34% 0,36% 100%,38% 0,40% 100%,42% 0,44% 100%,46% 0,48% 100%,50% 0,52% 100%,54% 0,56% 100%,58% 0,60% 100%,62% 0,64% 100%,66% 0,68% 100%,70% 0,72% 100%,74% 0,76% 100%,78% 0,80% 100%,82% 0,84% 100%,86% 0,88% 100%,90% 0,92% 100%,94% 0,96% 100%,98% 0,100% 100%);}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.wsign{background:rgba(255,255,255,.15);border:2px dashed rgba(255,255,255,.4);border-radius:8px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.9);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.wtitle{font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,32px);color:#fff;text-shadow:2px 3px 0 rgba(0,0,0,.25);text-align:center;line-height:1.15;flex:1;}
+.wsub{font-size:11px;color:rgba(255,255,255,.75);text-align:center;margin-top:2px;font-weight:600;}
+.pbadge{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 10px 4px 6px;flex-shrink:0;}
+.pbav{font-size:18px;line-height:1;}.pbname{font-size:11px;font-weight:800;color:#fff;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* LEVEL TABS */
+.lvtabs{display:flex;margin:18px 16px 0;gap:6px;justify-content:center;}
+.lvtab{flex:1;padding:8px 6px;border-radius:10px 10px 0 0;font-family:'Fredoka One',cursive;font-size:clamp(11px,2.8vw,14px);border:2px solid var(--border2);border-bottom:none;background:#EDE0D0;color:var(--text3);cursor:pointer;transition:all .2s;text-align:center;opacity:.55;}
+.lvtab.active{background:var(--panel);color:var(--text);opacity:1;transform:translateY(-2px);}
+.lvtab.done{opacity:.75;background:#E8F5EC;color:var(--green2);border-color:#B8D8C0;}
+.lvtab.locked{cursor:not-allowed;}
+
+/* SCOREBAR */
+.sbar{background:var(--panel);border:2px solid var(--border2);border-top:3px solid var(--accent);margin:0 16px 10px;border-radius:0 0 10px 10px;padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 3px 10px var(--sh);}
+.sbox{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:8px;min-width:60px;}
+.sbox.t{background:#FFF3E0;border:1.5px solid var(--accent2);}.sbox.p{background:#E8F5EC;border:1.5px solid var(--green);}.sbox.k{background:#F3F0FF;border:1.5px solid var(--purple);}.sbox.c{background:#EBF4FF;border:1.5px solid var(--blue);}
+.slbl{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;}
+.sbox.t .slbl{color:#B37000;}.sbox.p .slbl{color:var(--green2);}.sbox.k .slbl{color:var(--purple);}.sbox.c .slbl{color:var(--blue);}
+.sval{font-family:'Fredoka One',cursive;font-size:clamp(18px,4vw,24px);line-height:1;}
+.sbox.t .sval{color:var(--accent);}.sbox.p .sval{color:var(--green2);}.sbox.k .sval{color:var(--purple);}.sbox.c .sval{color:var(--blue);}
+.tbwrap{flex:1;min-width:70px;}
+.tblbl{font-size:9px;color:var(--text3);font-weight:700;text-align:center;margin-bottom:3px;}
+.tbar{height:8px;background:#EDE0D0;border-radius:4px;overflow:hidden;border:1px solid var(--border2);}
+.tfill{height:100%;background:linear-gradient(90deg,var(--green),var(--accent2));border-radius:4px;transition:width 1s linear,background .5s;}
+.fbar{margin:0 16px 10px;background:#FFFBF0;border:1.5px solid #E8D08A;border-left:4px solid var(--gold);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;color:#7A5A00;}
+
+/* ZONES */
+.cgrid{display:flex;flex-wrap:wrap;gap:8px;margin:0 16px 10px;justify-content:center;}
+.czone{flex:1;min-width:85px;max-width:140px;min-height:95px;border-radius:12px;padding:10px 8px;border:2.5px dashed;background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,box-shadow .15s,background .15s;text-align:center;box-shadow:0 2px 8px var(--sh);}
+.czone[data-c="A"]{border-color:var(--A);}.czone[data-c="L"]{border-color:var(--L);}.czone[data-c="E"]{border-color:var(--E);}.czone[data-c="B"]{border-color:var(--B);}.czone[data-c="H"]{border-color:var(--H);}
+.czone[data-c="AS"]{border-color:var(--AS);}.czone[data-c="ABS"]{border-color:var(--ABS);}.czone[data-c="LS"]{border-color:var(--LS);}.czone[data-c="LBS"]{border-color:var(--LBS);}
+.czone[data-c="DR"]{border-color:var(--DR);}.czone[data-c="CR"]{border-color:var(--CR);}
+.czone.dov{transform:scale(1.06);box-shadow:0 6px 22px var(--sh2);}
+.czone[data-c="A"].dov{background:#FFF0EA;}.czone[data-c="L"].dov{background:#FFF0EE;}.czone[data-c="E"].dov{background:#F5F0FF;}.czone[data-c="B"].dov{background:#EBF4FF;}.czone[data-c="H"].dov{background:#E8F5EC;}
+.czone[data-c="AS"].dov{background:#FFF8E0;}.czone[data-c="ABS"].dov{background:#FFF0EA;}.czone[data-c="LS"].dov{background:#FFF0EE;}.czone[data-c="LBS"].dov{background:#FFF0EE;}
+.czone[data-c="DR"].dov{background:#EBF4FF;}.czone[data-c="CR"].dov{background:#F5F0FF;}
+.zicon{font-size:clamp(18px,4vw,24px);}.zltr{font-family:'Fredoka One',cursive;font-size:clamp(12px,3vw,17px);line-height:1;}
+.czone[data-c="A"] .zltr,.czone[data-c="ABS"] .zltr{color:var(--A);}.czone[data-c="L"] .zltr,.czone[data-c="LBS"] .zltr{color:var(--L);}.czone[data-c="E"] .zltr{color:var(--E);}.czone[data-c="B"] .zltr{color:var(--B);}.czone[data-c="H"] .zltr{color:var(--H);}
+.czone[data-c="AS"] .zltr{color:var(--AS);}.czone[data-c="LS"] .zltr{color:var(--LS);}.czone[data-c="DR"] .zltr{color:var(--DR);}.czone[data-c="CR"] .zltr{color:var(--CR);}
+.zname{font-size:clamp(7.5px,1.6vw,10px);color:var(--text3);font-weight:700;line-height:1.3;}
+.zcount{font-family:'Fredoka One',cursive;font-size:13px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:auto;}
+.czone[data-c="A"] .zcount{background:#FFF0EA;color:var(--A);}.czone[data-c="L"] .zcount{background:#FFF0EE;color:var(--L);}.czone[data-c="E"] .zcount{background:#F5F0FF;color:var(--E);}.czone[data-c="B"] .zcount{background:#EBF4FF;color:var(--B);}.czone[data-c="H"] .zcount{background:#E8F5EC;color:var(--H);}
+.czone[data-c="AS"] .zcount{background:#FFF8E0;color:var(--AS);}.czone[data-c="ABS"] .zcount{background:#FFF0EA;color:var(--ABS);}.czone[data-c="LS"] .zcount{background:#FFF0EE;color:var(--LS);}.czone[data-c="LBS"] .zcount{background:#FFF0EE;color:var(--LBS);}
+.czone[data-c="DR"] .zcount{background:#EBF4FF;color:var(--DR);}.czone[data-c="CR"] .zcount{background:#F5F0FF;color:var(--CR);}
+
+/* CARDS */
+.csec{margin:0 16px;background:var(--panel);border:2px solid var(--border2);border-radius:12px;padding:12px;box-shadow:0 3px 12px var(--sh);}
+.chdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px dashed var(--border);}
+.clbl{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+.ileft{font-family:'Fredoka One',cursive;font-size:13px;background:#FFF3E0;border:1.5px solid var(--accent2);color:var(--accent);border-radius:20px;padding:2px 10px;}
+.cgd{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;justify-content:center;}
+.card{background:#FFFBF5;border:2px solid var(--border2);border-radius:12px;padding:10px 14px;cursor:grab;font-size:clamp(11px,2.4vw,13px);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s,box-shadow .12s,background .12s;animation:cIn .3s ease backwards;touch-action:none;min-width:95px;text-align:center;box-shadow:0 2px 6px var(--sh),inset 0 1px 0 rgba(255,255,255,.8);color:var(--text);user-select:none;}
+@keyframes cIn{from{opacity:0;transform:translateY(12px) scale(.9);}to{opacity:1;transform:translateY(0) scale(1);}}
+.card:hover{background:#FFF0D8;border-color:var(--accent2);transform:translateY(-4px) rotate(-.5deg);box-shadow:0 8px 18px var(--sh2);}
+.card.dragging{opacity:.3;cursor:grabbing;}
+.cemoji2{font-size:1.6em;line-height:1;}.cside{font-size:8px;color:var(--text3);font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--bg2);border-radius:4px;padding:1px 5px;}
+
+/* HINT */
+.hbar{margin:10px 16px 0;background:#FFFBF0;border:1.5px solid #E8D08A;border-left:4px solid var(--gold);border-radius:8px;padding:9px 14px;font-size:12px;font-weight:600;color:#7A5A00;min-height:38px;display:flex;align-items:center;gap:8px;line-height:1.5;}
+
+/* BUTTONS */
+.btnrow{display:flex;gap:8px;margin:10px 16px 0;flex-wrap:wrap;justify-content:center;}
+.btn{padding:10px 18px;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;letter-spacing:.3px;box-shadow:0 3px 0 rgba(0,0,0,.15);}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15);}
+.bh{background:#FFF8E0;color:#7A5A00;border:2px solid #E8D08A;}.bh:hover{background:#FFF0C0;}
+.bt{background:#FFF0EA;color:var(--accent);border:2px solid var(--accent2);}.bt:hover{background:#FFE0D0;}
+.bsk{background:#F5F5F5;color:var(--text3);border:2px solid var(--border2);}.bsk:hover{background:#EEE;}
+.bn{background:#F0F8FF;color:var(--blue);border:2px solid var(--blue);}.bn:hover{background:#E0F0FF;}
+
+/* TOAST */
+.toast{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%) scale(.5);font-family:'Fredoka One',cursive;font-size:clamp(26px,6vw,48px);opacity:0;pointer-events:none;z-index:9999;transition:opacity .12s,transform .12s;padding:10px 24px;border-radius:16px;border:3px solid;background:var(--panel);}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.toast.correct{color:var(--green2);border-color:var(--green);background:#F0FFF4;}
+.toast.wrong{color:var(--red);border-color:var(--red);background:#FFF0F0;}
+.toast.bonus{color:#7A5A00;border-color:var(--gold);background:#FFFBF0;}
+
+/* OVERLAYS */
+.ov{position:fixed;inset:0;z-index:2000;background:rgba(255,248,238,.97);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px 20px;overflow-y:auto;}
+.ov.hidden{display:none;}
+.ocard{background:var(--panel);border:2px solid var(--border2);border-radius:16px;padding:20px 24px;max-width:500px;width:100%;box-shadow:0 6px 24px var(--sh2);}
+.ottl{font-family:'Fredoka One',cursive;font-size:clamp(22px,6vw,40px);color:var(--accent);line-height:1.2;margin-bottom:6px;}
+.osub{font-size:13px;color:var(--text2);line-height:1.8;font-weight:600;}
+.lvrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.lvc{flex:1;min-width:130px;max-width:160px;border-radius:12px;padding:14px 12px;text-align:center;border:2.5px solid;background:var(--panel);box-shadow:0 3px 10px var(--sh);}
+.lvc.l1{border-color:var(--green);}.lvc.l2{border-color:var(--accent2);}.lvc.l3{border-color:var(--purple);}
+.licon{font-size:26px;margin-bottom:5px;}.lname{font-family:'Fredoka One',cursive;font-size:14px;margin-bottom:4px;}
+.lvc.l1 .lname{color:var(--green2);}.lvc.l2 .lname{color:#B37000;}.lvc.l3 .lname{color:var(--purple);}
+.ldesc{font-size:10px;color:var(--text3);line-height:1.6;font-weight:600;}.ltime{font-size:10px;font-weight:800;margin-top:6px;color:var(--accent);}
+.legrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.leg{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:800;border:1.5px solid;}
+.bs1{background:var(--green);color:#fff;border:none;box-shadow:0 3px 0 var(--green2);padding:13px 28px;font-size:14px;}
+.bs2{background:var(--accent2);color:#fff;border:none;box-shadow:0 3px 0 #B37000;padding:13px 28px;font-size:14px;}
+.bs3{background:var(--purple);color:#fff;border:none;box-shadow:0 3px 0 #5A3E85;padding:13px 28px;font-size:14px;}
+.bmenu{background:#F5F5F5;color:var(--text2);border:2px solid var(--border2);}
+.bretry{background:var(--accent);color:#fff;border:none;box-shadow:0 3px 0 #B33A00;padding:11px 24px;font-size:13px;}
+.grade{font-family:'Fredoka One',cursive;font-size:42px;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid;margin:0 auto;box-shadow:0 4px 14px var(--sh2);}
+.ulov{position:fixed;inset:0;z-index:2100;background:rgba(255,248,238,.98);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px 20px;overflow-y:auto;}
+.ulov.hidden{display:none;}
+.ubadge{font-family:'Fredoka One',cursive;font-size:clamp(15px,4vw,22px);padding:12px 24px;border-radius:12px;border:3px solid;animation:glow 1.6s ease-in-out infinite;}
+@keyframes glow{0%,100%{transform:scale(1);box-shadow:0 0 8px currentColor;}50%{transform:scale(1.04);box-shadow:0 0 24px currentColor;}}
+.ulist{background:#FFFBF5;border:1.5px solid var(--border2);border-radius:10px;padding:12px 18px;max-width:480px;width:100%;font-size:12px;line-height:2.2;text-align:left;color:var(--text2);font-weight:600;}
+.ulist span{color:var(--accent);font-weight:800;}
+.mas{font-size:32px;animation:wave 3s ease-in-out infinite;}
+@keyframes wave{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+
+/* MOTIVASI */
+.motiv-ov{position:fixed;inset:0;z-index:2500;background:rgba(20,12,8,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:32px 24px;text-align:center;}
+.motiv-ov.hidden{display:none;}
+.motiv-fire{font-size:64px;animation:firePop 1s ease infinite alternate;}
+@keyframes firePop{0%{transform:scale(1) rotate(-3deg);}100%{transform:scale(1.15) rotate(3deg);}}
+.motiv-num{font-family:'Fredoka One',cursive;font-size:clamp(14px,3.5vw,20px);color:#F4A024;letter-spacing:2px;text-transform:uppercase;opacity:.8;}
+.motiv-quote{font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,34px);color:#fff;line-height:1.35;max-width:500px;text-shadow:0 2px 16px rgba(0,0,0,.4);}
+.motiv-sub{font-size:13px;color:rgba(255,255,255,.6);font-weight:700;max-width:420px;}
+.motiv-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
+.motiv-next{padding:12px 28px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-family:'Fredoka One',cursive;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #B33A00;transition:all .15s;}
+.motiv-next:hover{background:#D4531A;transform:translateY(-1px);}
+.motiv-mg{padding:12px 24px;border:none;border-radius:12px;background:var(--gold);color:#7A4000;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #B37000;transition:all .15s;}
+.motiv-mg:hover{background:#F0980A;}
+
+/* NOTA MODAL */
+.nmodal{position:fixed;inset:0;z-index:2800;background:rgba(44,24,16,.6);display:flex;align-items:center;justify-content:center;padding:16px;}
+.nmodal.hidden{display:none;}
+.nmi{background:var(--bg);border:2.5px solid var(--border2);border-radius:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);}
+.nmh{background:linear-gradient(135deg,#B33A00,#E8622A,#F4A024);padding:14px 18px;border-radius:15px 15px 0 0;display:flex;justify-content:space-between;align-items:center;}
+.nmtitle{font-family:'Fredoka One',cursive;font-size:18px;color:#fff;}
+.nmclose{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);border-radius:8px;color:#fff;font-size:15px;cursor:pointer;padding:4px 10px;font-weight:800;}
+.nmbody{padding:16px;}
+.nsec{margin-bottom:14px;}.nsect{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.nrow{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;}
+.nrow.rA{background:#FFF5F0;border-left:3px solid var(--A);}.nrow.rL{background:#FFF0F0;border-left:3px solid var(--L);}
+.nrow.rE{background:#F8F5FF;border-left:3px solid var(--E);}.nrow.rB{background:#F0F5FF;border-left:3px solid var(--B);}
+.nrow.rH{background:#F0FFF5;border-left:3px solid var(--H);}.nrow.rAS{background:#FFFBF0;border-left:3px solid var(--AS);}
+.nrow.rABS{background:#FFF5F0;border-left:3px solid var(--ABS);}.nrow.rLS{background:#FFF0F0;border-left:3px solid var(--LS);}
+.nrow.rLBS{background:#FFF0F0;border-left:3px solid var(--LBS);}
+.nbadge{font-family:'Fredoka One',cursive;font-size:11px;padding:3px 8px;border-radius:6px;color:#fff;flex-shrink:0;margin-top:1px;}
+.nrow.rA .nbadge{background:var(--A);}.nrow.rL .nbadge{background:var(--L);}.nrow.rE .nbadge{background:var(--E);}
+.nrow.rB .nbadge{background:var(--B);}.nrow.rH .nbadge{background:var(--H);}
+.nrow.rAS .nbadge{background:var(--AS);}.nrow.rABS .nbadge{background:var(--ABS);}
+.nrow.rLS .nbadge{background:var(--LS);}.nrow.rLBS .nbadge{background:var(--LBS);}
+.nrt{flex:1;}.nrh{font-size:12px;font-weight:800;color:var(--text);margin-bottom:2px;}.nrd{font-size:11px;color:var(--text2);font-weight:600;line-height:1.5;}
+.nfbox{background:#FFFBF0;border:2px solid var(--gold);border-radius:10px;padding:10px 14px;text-align:center;font-family:'Fredoka One',cursive;font-size:14px;color:#7A5A00;margin:8px 0;}
+.ndrcr{display:flex;gap:8px;margin:8px 0;}
+.ndr,.ncr{flex:1;border-radius:10px;padding:10px;text-align:center;}
+.ndr{background:#EBF4FF;border:2px solid var(--blue);}.ncr{background:#F5F0FF;border:2px solid var(--purple);}
+.ndr h4{font-family:'Fredoka One',cursive;font-size:14px;color:var(--blue);margin-bottom:4px;}
+.ncr h4{font-family:'Fredoka One',cursive;font-size:14px;color:var(--purple);margin-bottom:4px;}
+.ndr p,.ncr p{font-size:11px;color:var(--text2);font-weight:700;line-height:1.6;}
+.nakronim{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px;}
+.nakronim th{background:var(--accent);color:#fff;padding:6px 10px;font-weight:800;text-align:left;}
+.nakronim td{padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text2);font-weight:600;}
+.nakronim tr:nth-child(even) td{background:var(--bg2);}
+
+/* ══════════════════════════════
+   MINI GAME OVERLAY
+══════════════════════════════ */
+#mgOverlay{position:fixed;inset:0;z-index:3500;background:#1a0a00;display:flex;flex-direction:column;align-items:center;overflow:hidden;}
+#mgOverlay.hidden{display:none;}
+.mg-header{width:100%;max-width:680px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.1);}
+.mg-title{font-family:'Fredoka One',cursive;font-size:18px;color:#fff;}
+.mg-info{font-family:'Fredoka One',cursive;font-size:14px;color:var(--gold);}
+.mg-close{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:8px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;padding:5px 12px;}
+.mg-canvas-wrap{position:relative;width:100%;max-width:680px;flex:1;overflow:hidden;}
+#mgCanvas{display:block;width:100%;height:100%;background:#1a0a00;}
+
+/* Mini game result */
+.mg-result{position:absolute;inset:0;background:rgba(10,5,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;}
+.mg-result.hidden{display:none;}
+.mg-res-icon{font-size:56px;animation:firePop 1s ease infinite alternate;}
+.mg-res-title{font-family:'Fredoka One',cursive;font-size:clamp(24px,6vw,38px);color:var(--gold);}
+.mg-res-score{font-family:'Fredoka One',cursive;font-size:clamp(18px,5vw,28px);color:#fff;}
+.mg-res-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
+.mg-btn-ok{padding:12px 28px;border:none;border-radius:12px;background:var(--green);color:#fff;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;box-shadow:0 3px 0 var(--green2);}
+.mg-btn-retry{padding:12px 24px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #B33A00;}
+.topbar{position:fixed;top:12px;left:0;right:0;z-index:3900;display:flex;justify-content:space-between;align-items:center;padding:0 14px;pointer-events:none;}
+.soundbtn,.dlbtn{pointer-events:all;background:rgba(255,255,255,.92);border:1.5px solid var(--border2);border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer;font-weight:700;color:var(--text2);box-shadow:0 2px 8px var(--sh);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.dlbtn{background:rgba(255,248,238,.95);color:var(--accent);border-color:var(--accent2);}
+
+/* DOWNLOAD MODAL */
+.dl-modal{position:fixed;inset:0;z-index:4000;background:rgba(20,10,0,.75);display:flex;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(6px);}
+.dl-modal.hidden{display:none;}
+.dl-sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:520px;padding:0 0 32px;box-shadow:0 -8px 40px rgba(0,0,0,.25);animation:sheetUp .35s cubic-bezier(.34,1.26,.64,1) both;}
+@keyframes sheetUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.dl-handle{width:40px;height:4px;background:#E0D0C0;border-radius:2px;margin:12px auto 0;}
+.dl-head{padding:16px 20px 0;display:flex;align-items:center;justify-content:space-between;}
+.dl-head-title{font-family:'Fredoka One',cursive;font-size:20px;color:var(--accent);}
+.dl-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text3);padding:4px;}
+.dl-body{padding:0 20px;}
+
+/* TABS */
+.dl-tabs{display:flex;gap:6px;margin:14px 0 10px;background:var(--bg2);border-radius:12px;padding:4px;}
+.dl-tab{flex:1;padding:8px 4px;border:none;border-radius:9px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;background:transparent;color:var(--text3);transition:all .2s;}
+.dl-tab.active{background:#fff;color:var(--accent);box-shadow:0 2px 8px var(--sh);}
+.dl-pane{display:none;}.dl-pane.active{display:block;}
+
+/* Install steps */
+.install-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.istep{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;}
+.istep-num{font-family:'Fredoka One',cursive;font-size:16px;min-width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.istep-text{font-size:12px;font-weight:700;color:var(--text2);line-height:1.5;}
+.istep-text b{color:var(--text);display:block;margin-bottom:2px;}
+.dl-btn-main{width:100%;padding:13px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-family:'Fredoka One',cursive;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #B33A00;transition:all .15s;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.dl-btn-main:hover{background:#D4531A;transform:translateY(-1px);}
+.dl-btn-main:active{transform:translateY(2px);box-shadow:0 2px 0 #B33A00;}
+.dl-btn-sec{width:100%;padding:11px;border:2px solid var(--border2);border-radius:12px;background:#fff;color:var(--text2);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.dl-btn-sec:hover{background:var(--bg);}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.feat-card{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center;}
+.feat-icon{font-size:26px;margin-bottom:4px;}
+.feat-title{font-family:'Fredoka One',cursive;font-size:13px;color:var(--text);margin-bottom:2px;}
+.feat-desc{font-size:10px;color:var(--text3);font-weight:700;line-height:1.4;}
+
+/* Share */
+.share-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.share-url{background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;color:var(--blue);word-break:break-all;cursor:pointer;text-align:center;}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.share-btn{padding:11px 10px;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;}
+.share-btn:active{transform:scale(.96);}
+.sb-wa{background:#25D366;color:#fff;}
+.sb-tg{background:#0088cc;color:#fff;}
+.sb-copy{background:var(--bg2);color:var(--text2);border:1.5px solid var(--border2);}
+.sb-native{background:var(--accent);color:#fff;}
+.share-copied{font-size:11px;color:var(--green2);font-weight:700;text-align:center;height:16px;transition:opacity .3s;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <button class="dlbtn" id="dlBtn" onclick="openDlModal()">⬇️ Muat Turun</button>
+  <button class="soundbtn" id="soundBtn" onclick="toggleSound()">🔊 Bunyi</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ════════ SPLASH ════════ -->
+<div id="splash">
+  <div class="scene" id="sc0">
+    <div class="slogo">Warung Pak Cik Mior</div>
+    <div class="stag">📚 Perakaunan Tingkatan 4 · Bab 3</div>
+    <div style="font-size:clamp(56px,14vw,80px);text-align:center;margin-bottom:12px;animation:float 3s ease-in-out infinite;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15))">👨‍🍳</div>
+    <div class="ubox">
+      <label class="ulbl" for="uinput">👤 Nama Kamu</label>
+      <input class="uinput" id="uinput" type="text" placeholder="Contoh: Ahmad, Siti…" maxlength="20" autocomplete="off">
+      <span class="ulbl" style="margin-top:14px;">🎭 Pilih Avatar</span>
+      <div class="avgrid" id="avgrid">
+        <button type="button" class="avbtn sel" data-av="🧑‍🎓">🧑‍🎓</button>
+        <button type="button" class="avbtn" data-av="👦">👦</button>
+        <button type="button" class="avbtn" data-av="👧">👧</button>
+        <button type="button" class="avbtn" data-av="🧒">🧒</button>
+        <button type="button" class="avbtn" data-av="🧑">🧑</button>
+        <button type="button" class="avbtn" data-av="👨‍💻">👨‍💻</button>
+        <button type="button" class="avbtn" data-av="👩‍💻">👩‍💻</button>
+        <button type="button" class="avbtn" data-av="🦸">🦸</button>
+      </div>
+    </div>
+    <button type="button" class="bgo" id="btnGo" disabled onclick="goScene(1)">Teruskan ▶</button>
+  </div>
+  <div class="scene hidden" id="sc1">
+    <div class="dscene">
+      <span class="cem">👨‍🍳</span>
+      <div class="bubble"><div class="bname">🏪 Pak Cik Mior</div><div class="btext" id="bt1"></div></div>
+      <div class="dbtns"><button type="button" class="byes" onclick="goScene(2)">Nak dengar! 👂</button></div>
+    </div>
+  </div>
+  <div class="scene hidden" id="sc2">
+    <div class="dscene">
+      <span class="cem">😰</span>
+      <div class="bubble"><div class="bname">🏪 Pak Cik Mior</div><div class="btext" id="bt2"></div></div>
+      <div class="dbtns">
+        <button type="button" class="byes" onclick="goScene(3)">Saya tolong! 💪</button>
+        <button type="button" class="bskp" onclick="goScene(3)">Terus ▷</button>
+      </div>
+    </div>
+  </div>
+  <div class="scene hidden" id="sc3">
+    <div class="dscene">
+      <span class="cem">🤩</span>
+      <div class="bubble"><div class="bname">🏪 Pak Cik Mior</div><div class="btext" id="bt3"></div></div>
+      <div class="dbtns">
+        <button type="button" class="byes" onclick="goScene(4)">Tengok nota dulu 📝</button>
+        <button type="button" class="bskp" onclick="launchGame()">Terus main! 🎮</button>
+      </div>
+    </div>
+  </div>
+  <div class="scene hidden" id="sc4">
+    <div class="nwrap">
+      <div class="nttl">📚 Nota Ringkas Perakaunan</div>
+      <div class="nlist" id="nlist4"></div>
+      <div class="nform" id="nf4">📐 Persamaan: <b>A = L + E</b> &nbsp;·&nbsp; Untung = H − B</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+        <button type="button" class="byes" onclick="launchGame()">Faham! Mula Game 🎮</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTA MODAL -->
+<div class="nmodal hidden" id="notaModal">
+  <div class="nmi">
+    <div class="nmh">
+      <div class="nmtitle" id="nmtitle">📚 Nota Ringkas</div>
+      <button type="button" class="nmclose" onclick="closeNota()">✕ Tutup</button>
+    </div>
+    <div class="nmbody" id="nmbody"></div>
+  </div>
+</div>
+
+<!-- MOTIVASI OVERLAY -->
+<div class="motiv-ov hidden" id="motivOv">
+  <div class="motiv-fire" id="motivFire">🔥</div>
+  <div class="motiv-num" id="motivNum">LEVEL 1 TAMAT</div>
+  <div class="motiv-quote" id="motivQuote"></div>
+  <div class="motiv-sub" id="motivSub"></div>
+  <div class="motiv-btns">
+    <button type="button" class="motiv-mg" id="motivMgBtn" onclick="startMiniGame()">🎮 Main Mini Game!</button>
+    <button type="button" class="motiv-next" id="motivNextBtn" onclick="closeMotiv()">Terus ke Level Seterusnya →</button>
+  </div>
+</div>
+
+<!-- MINI GAME OVERLAY -->
+<div id="mgOverlay" class="hidden">
+  <div class="mg-header">
+    <div class="mg-title" id="mgTitle">🏃 Runner</div>
+    <div class="mg-info" id="mgInfo">Mata: 0</div>
+    <button type="button" class="mg-close" onclick="closeMiniGame()">✕ Keluar</button>
+  </div>
+  <div class="mg-canvas-wrap">
+    <canvas id="mgCanvas"></canvas>
+    <div class="mg-result hidden" id="mgResult">
+      <div class="mg-res-icon" id="mgResIcon">🎉</div>
+      <div class="mg-res-title" id="mgResTitle">Tahniah!</div>
+      <div class="mg-res-score" id="mgResScore">+50 Mata Bonus</div>
+      <div class="mg-res-btns">
+        <button type="button" class="mg-btn-ok" onclick="closeMiniGame()">✅ Ambil Bonus & Teruskan</button>
+        <button type="button" class="mg-btn-retry" onclick="retryMiniGame()">↻ Cuba Lagi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- START OVERLAY -->
+<div class="ov hidden" id="startOv">
+  <div class="mas">👨‍🍳</div>
+  <div class="ottl">Warung Pak Cik Mior</div>
+  <div class="osub" style="margin-top:-6px">Buku Akaun Tersusun, Warung Maju Jaya!</div>
+  <div class="ocard">
+    <div style="font-size:12px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">📚 Perakaunan Tingkatan 4 · Bab 3</div>
+    <div class="lvrow">
+      <div class="lvc l1"><div class="licon">🏪</div><div class="lname">Level 1</div><div class="ldesc">Aset · Liabiliti · Ekuiti<br>Belanja · Hasil</div><div class="ltime">⏱ 90s · 20 item</div></div>
+      <div class="lvc l2"><div class="licon">🗄️</div><div class="lname">Level 2</div><div class="ldesc">Semasa vs Bukan Semasa<br>AS · ABS · LS · LBS</div><div class="ltime">⏱ 100s · 21 item</div></div>
+      <div class="lvc l3"><div class="licon">📒</div><div class="lname">Level 3</div><div class="ldesc">Buku Akaun T<br>Debit vs Kredit</div><div class="ltime">⏱ 90s · 20 item</div></div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--text3);font-weight:700">🎮 3 Mini Game menanti lepas setiap level!</div>
+  </div>
+  <div class="legrow">
+    <span class="leg" style="border-color:var(--A);color:var(--A);background:#FFF0EA">A · Aset</span>
+    <span class="leg" style="border-color:var(--L);color:var(--L);background:#FFF0EE">L · Liabiliti</span>
+    <span class="leg" style="border-color:var(--E);color:var(--E);background:#F5F0FF">E · Ekuiti</span>
+    <span class="leg" style="border-color:var(--B);color:var(--B);background:#EBF4FF">B · Belanja</span>
+    <span class="leg" style="border-color:var(--H);color:var(--H);background:#E8F5EC">H · Hasil</span>
+  </div>
+  <button type="button" class="btn bs1" onclick="startLevel(1)">▶ Mula Level 1</button>
+</div>
+
+<!-- UNLOCK OVERLAY -->
+<div class="ulov hidden" id="ulOv">
+  <div class="mas">🎉</div>
+  <div style="font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,32px);color:var(--accent)">Level Baru Terbuka!</div>
+  <div class="ubadge" id="ubadge"></div>
+  <div id="utitle" style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--text)"></div>
+  <div class="osub" id="udesc" style="max-width:420px"></div>
+  <div class="ulist" id="ulist"></div>
+  <div style="font-size:12px;color:var(--text3);font-weight:700" id="uscr"></div>
+  <button type="button" class="btn" id="ubtn" onclick="proceedNext()"></button>
+</div>
+
+<!-- END OVERLAY -->
+<div class="ov hidden" id="endOv">
+  <div class="grade" id="gradeBadge"></div>
+  <div class="ottl" id="endTitle"></div>
+  <div style="font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,32px)" id="endScore"></div>
+  <div class="osub" id="endMsg"></div>
+  <div id="totalPanel" style="display:none" class="ocard"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button type="button" class="btn bretry" onclick="restartLv()">↻ Cuba Semula</button>
+    <button type="button" class="btn bmenu" onclick="goMenu()">☰ Menu Utama</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="wrap" id="gameWrap">
+  <div class="wh">
+    <div class="wtop">
+      <div class="wsign" id="hdrBadge">🏪 Level 1</div>
+      <div style="text-align:center;flex:1"><div class="wtitle">Warung Pak Cik Mior</div><div class="wsub">Buku Akaun Tersusun, Warung Maju Jaya!</div></div>
+      <div class="pbadge" id="pbadge"><span class="pbav" id="hdrav">🧑‍🎓</span><span class="pbname" id="hdrname">Player</span></div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="lvtabs">
+    <div class="lvtab locked" data-lv="1" id="pip1" onclick="tabClick(1)">🏪 Level 1</div>
+    <div class="lvtab locked" data-lv="2" id="pip2" onclick="tabClick(2)">🗄️ Level 2</div>
+    <div class="lvtab locked" data-lv="3" id="pip3" onclick="tabClick(3)">📒 Level 3</div>
+  </div>
+  <div class="sbar">
+    <div class="sbox t"><div class="slbl">⏱ Masa</div><div class="sval" id="timerVal">90</div></div>
+    <div class="tbwrap"><div class="tblbl" id="progLbl">90 saat</div><div class="tbar"><div class="tfill" id="progFill" style="width:100%"></div></div></div>
+    <div class="sbox p"><div class="slbl">🏆 Mata</div><div class="sval" id="scoreVal">0</div></div>
+    <div class="sbox k"><div class="slbl">⚡ Kombo</div><div class="sval" id="comboVal">x1</div></div>
+    <div class="sbox c"><div class="slbl">✅ Betul</div><div class="sval" id="correctVal">0</div></div>
+  </div>
+  <div class="fbar" id="fbar">📐 A = L + E &nbsp;·&nbsp; Untung = H − B &nbsp;·&nbsp; Persamaan Perakaunan</div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="csec">
+    <div class="chdr"><div class="clbl" id="cardLbl">Seret ke kategori yang betul</div><div class="ileft" id="ileft">20 item</div></div>
+    <div class="cgd" id="cgd"></div>
+  </div>
+  <div class="hbar" id="hbar">💡 Tekan <b>Petunjuk</b> untuk bantuan Pak Cik Mior…</div>
+  <div class="btnrow">
+    <button type="button" class="btn bh" onclick="showHint()">💡 Petunjuk (−5 mata)</button>
+    <button type="button" class="btn bt" onclick="addTime()">+30s ⏱ (−15 mata)</button>
+    <button type="button" class="btn bsk" onclick="skipCard()">Langkau ▷</button>
+    <button type="button" class="btn bn" onclick="openNota()">📚 Nota</button>
+  </div>
+</div>
+
+<script>
+/* ═══ PLAYER ═══ */
+let pName='',pAv='🧑‍🎓',curSc=0;
+
+/* ═══ AVATAR ═══ */
+document.getElementById('uinput').addEventListener('input',checkGo);
+document.getElementById('avgrid').addEventListener('click',function(e){
+  const b=e.target.closest('.avbtn');if(!b)return;
+  document.querySelectorAll('.avbtn').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');pAv=b.dataset.av;checkGo();
+});
+function checkGo(){document.getElementById('btnGo').disabled=document.getElementById('uinput').value.trim().length<2;}
+
+/* ═══ SCENES ═══ */
+function goScene(n){
+  const cur=document.getElementById('sc'+curSc),nxt=document.getElementById('sc'+n);if(!nxt)return;
+  cur.classList.add('leaving');
+  setTimeout(()=>{cur.classList.add('hidden');cur.classList.remove('leaving');nxt.classList.remove('hidden');void nxt.offsetWidth;nxt.style.animation='none';void nxt.offsetWidth;nxt.style.animation='';curSc=n;
+    if(n===1)s1();if(n===2)s2();if(n===3)s3();if(n===4)s4();},260);
+}
+function s1(){pName=document.getElementById('uinput').value.trim();document.getElementById('bt1').innerHTML=`Eh, <span class="hi">${pName}</span>! Lama tak nampak! Masuk, masuk… 🌅<br><br>Hari ni Pak Cik ada cerita sikit. Nak dengar tak?`;document.getElementById('hdrav').textContent=pAv;document.getElementById('hdrname').textContent=pName;}
+function s2(){document.getElementById('bt2').innerHTML=`Pak Cik dah berniaga warung ni <b>20 tahun</b>… tapi soal <b>perakaunan</b> ni, pening kepala Pak Cik! 😰<br><br>Audit minggu depan. <span class="hi">${pName}</span>, kau kan belajar perakaunan — tolong Pak Cik kira semua ni?`;}
+function s3(){document.getElementById('bt3').innerHTML=`Kalau <span class="hi">${pName}</span> betulkan semua buku akaun Pak Cik,<br>Pak Cik <b>belanja nasi lemak</b> sampai kenyang! 😄🍛<br><br>Nak tengok nota dulu atau terus terjah?`;}
+function s4(){
+  const items=[{cls:'nA',l:'A',h:'Aset — Harta Perniagaan',d:'Tunai, stok, ABT, bangunan, kenderaan, kelengkapan. Semua harta yang dimiliki perniagaan.'},
+    {cls:'nL',l:'L',h:'Liabiliti — Hutang Perniagaan',d:'ABB, overdraf bank, pinjaman. Tanggungan kepada pihak luar.'},
+    {cls:'nE',l:'E',h:'Ekuiti — Hak Pemilik',d:'Modal + Untung Bersih − Ambilan pemilik.'},
+    {cls:'nB',l:'B',h:'Belanja — Kos Operasi',d:'Bahan masakan, gaji, sewa, bil elektrik, iklan.'},
+    {cls:'nH',l:'H',h:'Hasil — Pendapatan',d:'Jualan nasi lemak, GrabFood, komisyen topup.'}];
+  const c=document.getElementById('nlist4');c.innerHTML='';
+  items.forEach((x,i)=>{const d=document.createElement('div');d.className='nc '+x.cls;d.innerHTML=`<div class="nl">${x.l}</div><div><div class="nh">${x.h}</div><div class="nb">${x.d}</div></div>`;c.appendChild(d);setTimeout(()=>d.classList.add('vis'),(i+1)*110);});
+  const f=document.getElementById('nf4');f.classList.remove('vis');setTimeout(()=>f.classList.add('vis'),600);
+}
+function launchGame(){
+  pName=document.getElementById('uinput').value.trim()||'Player';
+  pAv=document.querySelector('.avbtn.sel')?.dataset.av||'🧑‍🎓';
+  document.getElementById('hdrav').textContent=pAv;document.getElementById('hdrname').textContent=pName;
+  document.getElementById('splash').classList.add('hidden');
+  startLevel(1);clearInterval(timerInt);gameActive=false;
+  document.getElementById('startOv').classList.remove('hidden');
+}
+
+/* ═══ NOTA DATA ═══ */
+const NOTA={
+  1:{t:'📚 Nota Ringkas — Level 1',h:`
+    <div class="nsec"><div class="nsect">Klasifikasi Akaun Utama</div>
+    <div class="nrow rA"><span class="nbadge">A</span><div class="nrt"><div class="nrh">Aset (A) — Harta Perniagaan</div><div class="nrd"><b>AS:</b> Tunai, bank, stok, ABT (cair &lt; 1 tahun)<br><b>ABS:</b> Kenderaan, premis, mesin, kelengkapan (&gt; 1 tahun)</div></div></div>
+    <div class="nrow rL"><span class="nbadge">L</span><div class="nrt"><div class="nrh">Liabiliti (L) — Hutang Luar</div><div class="nrd"><b>LS:</b> ABB, overdraf bank (&lt; 1 tahun)<br><b>LBS:</b> Pinjaman bank (&gt; 1 tahun)</div></div></div>
+    <div class="nrow rE"><span class="nbadge">E</span><div class="nrt"><div class="nrh">Ekuiti (E) — Hak Pemilik</div><div class="nrd">Modal (M) + Untung Bersih (UB) − Ambilan (A)</div></div></div>
+    <div class="nrow rB"><span class="nbadge">B</span><div class="nrt"><div class="nrh">Belanja (B) — Kos Operasi</div><div class="nrd">Bahan masakan, gaji, sewa kedai, bil elektrik, pengiklanan.</div></div></div>
+    <div class="nrow rH"><span class="nbadge">H</span><div class="nrt"><div class="nrh">Hasil (H) — Pendapatan</div><div class="nrd">Jualan barang/perkhidmatan kepada pelanggan.</div></div></div></div>
+    <div class="nfbox">📐 <b>A = L + E</b><br><span style="font-size:12px">Untung Bersih (UB) = Hasil (H) − Belanja (B)</span></div>`},
+  2:{t:'📚 Nota Ringkas — Level 2',h:`
+    <div class="nsec"><div class="nsect">Sub-Klasifikasi Aset</div>
+    <div class="nrow rAS"><span class="nbadge" style="background:var(--AS)">AS</span><div class="nrt"><div class="nrh">Aset Semasa (AS)</div><div class="nrd">Harta cair / boleh tukar tunai dalam <b>&lt; 1 tahun</b>.<br>Contoh: Tunai di tangan/bank, stok inventori, ABT.</div></div></div>
+    <div class="nrow rABS"><span class="nbadge" style="background:var(--ABS)">ABS</span><div class="nrt"><div class="nrh">Aset Bukan Semasa (ABS)</div><div class="nrd">Harta jangka panjang digunakan <b>&gt; 1 tahun</b>.<br>Contoh: Kenderaan, premis, mesin, kelengkapan.</div></div></div></div>
+    <div class="nsec"><div class="nsect">Sub-Klasifikasi Liabiliti</div>
+    <div class="nrow rLS"><span class="nbadge" style="background:var(--LS)">LS</span><div class="nrt"><div class="nrh">Liabiliti Semasa (LS)</div><div class="nrd">Hutang perlu dibayar dalam <b>&lt; 1 tahun</b>.<br>Contoh: ABB (hutang pembekal), overdraf bank.</div></div></div>
+    <div class="nrow rLBS"><span class="nbadge" style="background:var(--LBS)">LBS</span><div class="nrt"><div class="nrh">Liabiliti Bukan Semasa (LBS)</div><div class="nrd">Hutang jangka panjang <b>&gt; 1 tahun</b>.<br>Contoh: Pinjaman bank, pinjaman TEKUN, PUNB.</div></div></div></div>
+    <div class="nfbox">📅 Semasa = &lt; 1 tahun &nbsp;|&nbsp; Bukan Semasa = &gt; 1 tahun</div>`},
+  3:{t:'📚 Nota Ringkas — Level 3',h:`
+    <div class="nsec"><div class="nsect">Baki Normal — Debit &amp; Kredit</div>
+    <div class="ndrcr">
+      <div class="ndr"><h4>⬅ DEBIT (+)</h4><p>Bertambah di Debit:<br><br>🏪 <b>Aset (A)</b><br>🌾 <b>Belanja (B)</b><br><br><i style="color:var(--text3)">"AB → Debit"</i></p></div>
+      <div class="ncr"><h4>KREDIT (+) ➡</h4><p>Bertambah di Kredit:<br><br>💸 <b>Liabiliti (L)</b><br>👨‍🍳 <b>Ekuiti (E)</b><br>🛒 <b>Hasil (H)</b><br><br><i style="color:var(--text3)">"LEH → Kredit"</i></p></div>
+    </div></div>
+    <div class="nsec"><div class="nsect">Akronim Penting</div>
+    <table class="nakronim"><tr><th>Akronim</th><th>Kepanjangan</th><th>Penerangan</th></tr>
+    <tr><td>AS</td><td>Aset Semasa</td><td>Harta cair &lt; 1 tahun</td></tr>
+    <tr><td>ABS</td><td>Aset Bukan Semasa</td><td>Harta jangka panjang &gt; 1 tahun</td></tr>
+    <tr><td>LS</td><td>Liabiliti Semasa</td><td>Hutang &lt; 1 tahun</td></tr>
+    <tr><td>LBS</td><td>Liabiliti Bukan Semasa</td><td>Hutang &gt; 1 tahun</td></tr>
+    <tr><td>ABT</td><td>Akaun Belum Terima</td><td>Pelanggan berhutang (jualan kredit)</td></tr>
+    <tr><td>ABB</td><td>Akaun Belum Bayar</td><td>Kita berhutang pembekal (belian kredit)</td></tr>
+    <tr><td>UB</td><td>Untung Bersih</td><td>Pendapatan bersih perniagaan</td></tr>
+    </table></div>
+    <div class="nfbox">📖 DEBIT: Aset &amp; Belanja &nbsp;·&nbsp; KREDIT: Liabiliti, Ekuiti &amp; Hasil</div>`}
+};
+function openNota(){const c=NOTA[curLv]||NOTA[1];document.getElementById('nmtitle').textContent=c.t;document.getElementById('nmbody').innerHTML=c.h;document.getElementById('notaModal').classList.remove('hidden');}
+function closeNota(){document.getElementById('notaModal').classList.add('hidden');}
+
+/* ═══ MOTIVASI QUOTES ═══ */
+const QUOTES=[
+  {num:'01 — api dalam',q:'"Orang lain dah jauh jalan, kau masih fikir nak mulakan ke belum."',sub:'Level 1 dah clear. Pak Cik Mior bangga.'},
+  {num:'02 — sedar diri',q:'"Penat tu tanda kau buat kerja. Kalah tu tanda kau berhenti. Pilih mana satu."',sub:'Level 2 habis. Teruskan perjalanan!'},
+  {num:'03 — masa tak tunggu',q:'"Setahun dah lepas. Kau nak habiskan lagi setahun yang sama?"',sub:'Semua level clear! Kau dah buat Pak Cik Mior bangga!'},
+];
+let pendingNextLv=0,pendingMgType=0;
+function showMotiv(lvDone){
+  const q=QUOTES[lvDone-1]||QUOTES[0];
+  document.getElementById('motivFire').textContent=lvDone===3?'🏆':'🔥';
+  document.getElementById('motivNum').textContent=q.num.toUpperCase()+' · LEVEL '+lvDone+' TAMAT';
+  document.getElementById('motivQuote').textContent=q.q;
+  document.getElementById('motivSub').textContent=q.sub;
+  document.getElementById('motivMgBtn').textContent=['🏃 Mini Game: Runner!','👆 Mini Game: Tap Betul!','💨 Mini Game: Dodge!'][lvDone-1];
+  pendingMgType=lvDone;
+  const nBtn=document.getElementById('motivNextBtn');
+  if(lvDone<3&&lvUnlocked[lvDone+1]){pendingNextLv=lvDone+1;nBtn.textContent='Terus ke Level '+(lvDone+1)+' →';}
+  else{pendingNextLv=0;nBtn.textContent='☰ Menu Utama';}
+  document.getElementById('motivOv').classList.remove('hidden');
+}
+function closeMotiv(){
+  document.getElementById('motivOv').classList.add('hidden');
+  if(pendingNextLv>0)startLevel(pendingNextLv);
+  else{if(lvUnlocked[2]&&lvUnlocked[3])showFinalEnd();else document.getElementById('startOv').classList.remove('hidden');}
+}
+function showFinalEnd(){document.getElementById('endOv').classList.remove('hidden');}
+
+/* ═══ AUDIO ═══ */
+let AC=null,soundOn=true;
+function getCtx(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC;}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊 Bunyi':'🔇 Senyap';}
+function beep(freq,type,dur,vol,delay=0){if(!soundOn)return;try{const ctx=getCtx();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=freq;o.type=type;const t=ctx.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur+.05);}catch(e){}}
+function playCorrect(){[[523.25,'sine',.5,.22,0],[659.25,'sine',.5,.22,.06],[783.99,'sine',.5,.22,.12]].forEach(([f,t,d,v,dl])=>beep(f,t,d,v,dl));}
+function playWrong(){[[220,'sawtooth',.28,.18,0],[196,'sawtooth',.28,.18,.15]].forEach(([f,t,d,v,dl])=>beep(f,t,d,v,dl));}
+function playBonus(){[880,1046.5,1318.5,1760].forEach((f,i)=>beep(f,'sine',.35,.2,i*.08));}
+function playLvUp(){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>beep(f,'triangle',.55,.25,i*.11));}
+function playGO(){[440,392,349.23,329.63].forEach((f,i)=>beep(f,'sawtooth',.45,.2,i*.2));}
+function playTick(){beep(1200,'square',.06,.08);}
+
+/* ═══ GAME DATA ═══ */
+const IL1=[
+  {e:'💵',l:'Wang Tunai Kaunter',c:'A'},{e:'🏦',l:'Wang di Bank BSN',c:'A'},{e:'🍚',l:'Stok Nasi Lemak',c:'A'},
+  {e:'🥤',l:'Stok Minuman Botol',c:'A'},{e:'🤝',l:'Hutang Pelanggan (ABT)',c:'A'},{e:'🏗️',l:'Bangunan Warung',c:'A'},
+  {e:'🔥',l:'Dapur Gas Warung',c:'A'},{e:'🛵',l:'Motosikal Penghantaran',c:'A'},{e:'🧊',l:'Peti Sejuk Minuman',c:'A'},{e:'🖨️',l:'Mesin Cashier',c:'A'},
+  {e:'📋',l:'Hutang kpd Pembekal (ABB)',c:'L'},{e:'🏧',l:'Overdraf Bank Warung',c:'L'},{e:'💳',l:'Pinjaman TEKUN',c:'L'},{e:'🧾',l:'Bil Air Tertunggak',c:'L'},{e:'📑',l:'Hutang Sewa Kedai',c:'L'},
+  {e:'👨‍🍳',l:'Modal Pak Cik Mior',c:'E'},{e:'📈',l:'Untung Bersih Warung',c:'E'},{e:'🛍️',l:'Ambilan Pak Cik (Peribadi)',c:'E'},
+  {e:'🌾',l:'Kos Bahan Masakan',c:'B'},{e:'💡',l:'Bil Elektrik Warung',c:'B'},{e:'🏘️',l:'Sewa Kedai Bulanan',c:'B'},{e:'👩‍🍳',l:'Gaji Pembantu Warung',c:'B'},{e:'🚚',l:'Kos Penghantaran Bahan',c:'B'},{e:'📢',l:'Kos Iklan (Flyer)',c:'B'},
+  {e:'🛒',l:'Jualan Nasi Lemak (Tunai)',c:'H'},{e:'📱',l:'Jualan Online GrabFood',c:'H'},{e:'🎯',l:'Komisyen Topup Celcom',c:'H'},{e:'🧃',l:'Jualan Minuman & Snek',c:'H'},
+];
+const IL2=[
+  {e:'💵',l:'Wang Tunai Kaunter',c:'AS'},{e:'🏦',l:'Wang di Bank BSN',c:'AS'},{e:'🍚',l:'Stok Nasi Lemak',c:'AS'},{e:'🤝',l:'ABT — Hutang Pelanggan',c:'AS'},{e:'🥤',l:'Stok Minuman Botol',c:'AS'},
+  {e:'🏗️',l:'Bangunan Warung',c:'ABS'},{e:'🛵',l:'Motosikal Penghantaran',c:'ABS'},{e:'🔥',l:'Dapur Gas & Peralatan',c:'ABS'},{e:'🧊',l:'Peti Sejuk Minuman',c:'ABS'},{e:'🖨️',l:'Mesin Cashier',c:'ABS'},
+  {e:'📋',l:'ABB — Hutang Pembekal Beras',c:'LS'},{e:'🏧',l:'Overdraf Bank Warung',c:'LS'},{e:'🧾',l:'Bil Air & Elektrik Tertunggak',c:'LS'},
+  {e:'💳',l:'Pinjaman TEKUN (5 tahun)',c:'LBS'},{e:'🏦',l:'Pinjaman Bank Rakyat (10thn)',c:'LBS'},{e:'📜',l:'Pinjaman PUNB Jangka Panjang',c:'LBS'},
+  {e:'👨‍🍳',l:'Modal Pak Cik Mior',c:'E'},{e:'🛍️',l:'Ambilan Pak Cik (Peribadi)',c:'E'},
+  {e:'🌾',l:'Kos Bahan Masakan',c:'B'},{e:'👩‍🍳',l:'Gaji Pembantu Warung',c:'B'},{e:'🏘️',l:'Sewa Kedai Bulanan',c:'B'},
+  {e:'🛒',l:'Jualan Nasi Lemak Tunai',c:'H'},{e:'📱',l:'Jualan Online GrabFood',c:'H'},{e:'🎯',l:'Komisyen Topup Celcom',c:'H'},
+];
+const IL3=[
+  {e:'💵',l:'Wang Tunai Kaunter',c:'DR',s:'Aset',h:'Aset bertambah di sebelah DEBIT — ingat "AB Debit"'},
+  {e:'🤝',l:'Hutang Pelanggan (ABT)',c:'DR',s:'Aset',h:'ABT = Aset. Aset bertambah di sebelah DEBIT'},
+  {e:'🍚',l:'Stok Nasi Lemak',c:'DR',s:'Aset',h:'Inventori = Aset Semasa. Aset → DEBIT'},
+  {e:'🧊',l:'Peti Sejuk Minuman',c:'DR',s:'Aset Bukan Semasa',h:'Peralatan = Aset Bukan Semasa. Aset → DEBIT'},
+  {e:'🛵',l:'Motosikal Penghantaran',c:'DR',s:'Aset Bukan Semasa',h:'Kenderaan = Aset Bukan Semasa. Aset → DEBIT'},
+  {e:'🌾',l:'Kos Bahan Masakan',c:'DR',s:'Belanja',h:'Belanja bertambah di sebelah DEBIT — ingat "AB Debit"'},
+  {e:'👩‍🍳',l:'Gaji Pembantu Warung',c:'DR',s:'Belanja',h:'Gaji = Belanja. Belanja → DEBIT'},
+  {e:'💡',l:'Bil Elektrik Warung',c:'DR',s:'Belanja',h:'Bil = Belanja. Belanja → DEBIT'},
+  {e:'🏘️',l:'Sewa Kedai Bulanan',c:'DR',s:'Belanja',h:'Sewa = Belanja. Belanja → DEBIT'},
+  {e:'📢',l:'Kos Iklan Flyer',c:'DR',s:'Belanja',h:'Kos Iklan = Belanja. Belanja → DEBIT'},
+  {e:'📋',l:'ABB — Hutang Pembekal',c:'CR',s:'Liabiliti',h:'Liabiliti bertambah di sebelah KREDIT — ingat "LEH Kredit"'},
+  {e:'💳',l:'Pinjaman TEKUN',c:'CR',s:'Liabiliti',h:'Pinjaman = Liabiliti Bukan Semasa. Liabiliti → KREDIT'},
+  {e:'🏧',l:'Overdraf Bank Warung',c:'CR',s:'Liabiliti',h:'Overdraf = Liabiliti Semasa. Liabiliti → KREDIT'},
+  {e:'👨‍🍳',l:'Modal Pak Cik Mior',c:'CR',s:'Ekuiti',h:'Ekuiti bertambah di sebelah KREDIT — ingat "LEH Kredit"'},
+  {e:'📈',l:'Untung Bersih Warung',c:'CR',s:'Ekuiti',h:'Untung Bersih menambah Ekuiti. Ekuiti → KREDIT'},
+  {e:'🛍️',l:'Modal Tambahan Pak Cik',c:'CR',s:'Ekuiti',h:'Modal Tambahan = Ekuiti → KREDIT'},
+  {e:'🛒',l:'Jualan Nasi Lemak Tunai',c:'CR',s:'Hasil',h:'Hasil bertambah di sebelah KREDIT — ingat "LEH Kredit"'},
+  {e:'📱',l:'Jualan Online GrabFood',c:'CR',s:'Hasil',h:'Jualan = Hasil. Hasil → KREDIT'},
+  {e:'🎯',l:'Komisyen Topup Celcom',c:'CR',s:'Hasil',h:'Komisyen = Hasil. Hasil → KREDIT'},
+  {e:'🧃',l:'Jualan Minuman & Snek',c:'CR',s:'Hasil',h:'Jualan = Hasil. Hasil → KREDIT'},
+];
+const H1={A:'Aset = HARTA warung (wang, stok, peralatan, bangunan)',L:'Liabiliti = HUTANG warung kepada pihak luar (pembekal, bank)',E:'Ekuiti = hak Pak Cik Mior (Modal, Ambilan, Untung Bersih)',B:'Belanja = KOS OPERASI warung (bahan, gaji, sewa, elektrik)',H:'Hasil = PENDAPATAN warung (jualan, komisyen topup)'};
+const H2={AS:'Aset Semasa = cair dalam < 1 tahun (tunai, stok, ABT)',ABS:'Aset Bukan Semasa = digunakan > 1 tahun (bangunan, kenderaan, mesin)',LS:'Liabiliti Semasa = bayar dalam < 1 tahun (ABB, overdraf)',LBS:'Liabiliti Bukan Semasa = pinjaman > 1 tahun (TEKUN, bank)',E:'Ekuiti = Modal + Untung Bersih − Ambilan',B:'Belanja = kos operasi harian warung',H:'Hasil = pendapatan jualan dan komisyen'};
+const H3={DR:'DEBIT (+): Aset & Belanja. Ingat "AB → Debit"',CR:'KREDIT (+): Liabiliti, Ekuiti & Hasil. Ingat "LEH → Kredit"'};
+
+function eMsg(p,n){
+  if(p>=.9)return`Wah! Pak Cik Mior bangga dengan ${n}! Buku akaun sempurna! ⭐⭐⭐`;
+  if(p>=.75)return`Bagus, ${n}! Warung Pak Cik Mior makin maju dengan bantuan kamu! 💪`;
+  if(p>=.6)return`Ok lah tu, ${n}! Ulangkaji sikit lagi, nanti lebih mahir!`;
+  if(p>=.45)return`Pak Cik Mior suruh ${n} baca nota Bab 3 sekali lagi ya!`;
+  return`Jangan give up, ${n}! Cuba lagi, Pak Cik Mior percaya pada kamu!`;
+}
+
+/* ═══ GAME STATE ═══ */
+let curLv=1,lvScores={1:0,2:0,3:0},lvUnlocked={1:true,2:false,3:false};
+let score=0,combo=1,correct=0,tLeft=90,TMAX=90;
+let counts={},gameActive=false,timerInt=null,items=[],dragCard=null,pendingLv2=0;
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+
+function gcfg(lv){
+  if(lv===1)return{items:IL1,hints:H1,time:90,count:20,zones:[{c:'A',i:'🏪',l:'A',n:'Aset'},{c:'L',i:'💸',l:'L',n:'Liabiliti'},{c:'E',i:'👨‍🍳',l:'E',n:'Ekuiti'},{c:'B',i:'🌾',l:'B',n:'Belanja'},{c:'H',i:'🛒',l:'H',n:'Hasil'}],formula:'📐 A = L + E &nbsp;·&nbsp; Untung = H − B &nbsp;·&nbsp; Persamaan Perakaunan',badge:'🏪 Warung Pak Cik Mior · Level 1',lbl:'Seret ke bakul yang betul!'};
+  if(lv===2)return{items:IL2,hints:H2,time:100,count:21,zones:[{c:'AS',i:'💵',l:'AS',n:'Aset Semasa'},{c:'ABS',i:'🏗️',l:'ABS',n:'Aset Bkn Semasa'},{c:'LS',i:'🧾',l:'LS',n:'Liab. Semasa'},{c:'LBS',i:'💳',l:'LBS',n:'Liab. Bkn Semasa'},{c:'E',i:'👨‍🍳',l:'E',n:'Ekuiti'},{c:'B',i:'🌾',l:'B',n:'Belanja'},{c:'H',i:'🛒',l:'H',n:'Hasil'}],formula:'📅 Semasa = &lt; 1 tahun &nbsp;|&nbsp; Bukan Semasa = &gt; 1 tahun',badge:'🗄️ Rak Stor Pak Cik · Level 2',lbl:'Semasa atau Bukan Semasa?'};
+  if(lv===3)return{items:IL3,hints:H3,time:90,count:20,zones:[{c:'DR',i:'⬅️',l:'DEBIT',n:'Bertambah (+)'},{c:'CR',i:'➡️',l:'KREDIT',n:'Bertambah (+)'}],formula:'📖 DEBIT (+): Aset &amp; Belanja &nbsp;·&nbsp; KREDIT (+): Liabiliti, Ekuiti &amp; Hasil',badge:'📒 Buku Akaun T · Level 3',lbl:'Rekod di Debit atau Kredit?'};
+}
+function tabClick(lv){if(!lvUnlocked[lv])return;if(lv===curLv)return;if(gameActive){if(!confirm('Tukar level?'))return;}startLevel(lv);}
+function startLevel(lv){
+  curLv=lv;['startOv','endOv','ulOv','motivOv'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  const c=gcfg(lv);TMAX=c.time;score=0;combo=1;correct=0;tLeft=TMAX;counts={};c.zones.forEach(z=>counts[z.c]=0);gameActive=true;
+  document.querySelectorAll('.lvtab').forEach(p=>{const n=parseInt(p.dataset.lv);p.classList.remove('active','done','locked');if(!lvUnlocked[n])p.classList.add('locked');else if(n===lv)p.classList.add('active');else p.classList.add('done');});
+  document.getElementById('hdrBadge').textContent=c.badge;
+  document.getElementById('fbar').innerHTML=c.formula;
+  document.getElementById('cardLbl').textContent=c.lbl;
+  document.getElementById('timerVal').style.color='var(--accent)';
+  document.getElementById('progFill').style.background='linear-gradient(90deg,var(--green),var(--accent2))';
+  document.getElementById('timerVal').textContent=TMAX;
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  c.zones.forEach(z=>{const d=document.createElement('div');d.className='czone';d.dataset.c=z.c;d.id='z-'+z.c;d.innerHTML=`<span class="zicon">${z.i}</span><span class="zltr">${z.l}</span><span class="zname">${z.n}</span><span class="zcount" id="zc-${z.c}">0</span>`;g.appendChild(d);});
+  items=shuf(c.items).slice(0,c.count);
+  updUI();renderCards();startTimer();setupZones();
+}
+function restartLv(){startLevel(curLv);}
+function goMenu(){clearInterval(timerInt);gameActive=false;document.getElementById('endOv').classList.add('hidden');document.getElementById('motivOv').classList.add('hidden');document.getElementById('startOv').classList.remove('hidden');}
+
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    tLeft--;const pct=tLeft/TMAX*100;
+    document.getElementById('timerVal').textContent=tLeft;
+    document.getElementById('progFill').style.width=pct+'%';
+    document.getElementById('progLbl').textContent=tLeft+' saat';
+    if(tLeft<=20){document.getElementById('timerVal').style.color='var(--red)';document.getElementById('progFill').style.background='var(--red)';playTick();}
+    if(tLeft<=0)endGame();
+  },1000);
+}
+function addTime(){if(!gameActive)return;if(score<15){showToast('Mata tak cukup!',null);return;}score=Math.max(0,score-15);tLeft+=30;updUI();showToast('+30 saat! ⏱','bonus');playBonus();document.getElementById('timerVal').style.color='var(--accent)';document.getElementById('progFill').style.background='linear-gradient(90deg,var(--green),var(--accent2))';}
+
+function endGame(){
+  clearInterval(timerInt);gameActive=false;
+  lvScores[curLv]=Math.max(lvScores[curLv],score);
+  if(curLv===1&&correct>=12)lvUnlocked[2]=true;
+  if(curLv===2&&correct>=14)lvUnlocked[3]=true;
+  const c=gcfg(curLv),total=c.count,pct=correct/total;
+  let grade,gc,gbg;
+  if(pct>=.9){grade='A+';gc='var(--gold)';gbg='#FFF8E0';playLvUp();}
+  else if(pct>=.75){grade='A';gc='var(--green2)';gbg='#E8F5EC';playLvUp();}
+  else if(pct>=.6){grade='B';gc='var(--accent)';gbg='#FFF0EA';playBonus();}
+  else if(pct>=.45){grade='C';gc='var(--blue)';gbg='#EBF4FF';playGO();}
+  else{grade='D';gc='var(--red)';gbg='#FFF0F0';playGO();}
+  const b=document.getElementById('gradeBadge');b.textContent=grade;b.style.cssText=`background:${gbg};color:${gc};border-color:${gc}`;
+  document.getElementById('endTitle').textContent=correct+'/'+total+' Betul';
+  document.getElementById('endScore').textContent=score+' Mata';document.getElementById('endScore').style.color=gc;
+  document.getElementById('endMsg').textContent=eMsg(pct,pName||'Kamu');
+  const tp=document.getElementById('totalPanel');tp.style.display='block';
+  if(curLv<3)tp.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:6px">📊 Rekod Mata</div><div style="font-family:'Fredoka One',cursive;font-size:13px">L1:<span style="color:var(--green2)">${lvScores[1]||'—'}</span> · L2:<span style="color:#B37000">${lvScores[2]||'—'}</span> · L3:<span style="color:var(--purple)">${lvScores[3]||'—'}</span></div>`;
+  else{const grand=lvScores[1]+lvScores[2]+lvScores[3];tp.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:6px">🏆 Jumlah Keseluruhan</div><div style="font-family:'Fredoka One',cursive;font-size:14px">L1:<span style="color:var(--green2)">${lvScores[1]}</span>+L2:<span style="color:#B37000">${lvScores[2]}</span>+L3:<span style="color:var(--purple)">${lvScores[3]}</span>=<span style="color:var(--accent);font-size:20px">${grand}</span> Mata</div>`;}
+  document.getElementById('endOv').classList.remove('hidden');
+  if(curLv===1&&lvUnlocked[2]){pendingLv2=2;setTimeout(()=>showUnlock(2),1200);}
+  else if(curLv===2&&lvUnlocked[3]){pendingLv2=3;setTimeout(()=>showUnlock(3),1200);}
+  else setTimeout(()=>showMotiv(curLv),1000);
+}
+function showUnlock(lv){
+  document.getElementById('endOv').classList.add('hidden');document.getElementById('ulOv').classList.remove('hidden');playLvUp();
+  const b=document.getElementById('ubadge');
+  if(lv===2){b.textContent='🗄️ Rak Stor Pak Cik Terbuka!';b.style.cssText='color:#B37000;border-color:var(--accent2);background:#FFF8E0';document.getElementById('utitle').textContent='Sub-Klasifikasi Aset & Liabiliti';document.getElementById('udesc').textContent=`Tahniah, ${pName}! Kamu dah layak uruskan rak stor!`;document.getElementById('ulist').innerHTML=`<span>AS</span> — Aset Semasa: cair < 1 tahun<br><span>ABS</span> — Aset Bukan Semasa: > 1 tahun<br><span>LS</span> — Liabiliti Semasa: bayar < 1 tahun<br><span>LBS</span> — Liabiliti Bukan Semasa: > 1 tahun`;document.getElementById('ubtn').textContent='▶ Mula Level 2';document.getElementById('ubtn').className='btn bs2';}
+  else{b.textContent='📒 Buku Akaun T Terbuka!';b.style.cssText='color:var(--purple);border-color:var(--purple);background:#F5F0FF';document.getElementById('utitle').textContent='Debit & Kredit — Baki Normal';document.getElementById('udesc').textContent=`Level terakhir, ${pName}! Fahami baki normal akaun.`;document.getElementById('ulist').innerHTML=`<span>DEBIT (+)</span> — Aset & Belanja<br><span>KREDIT (+)</span> — Liabiliti, Ekuiti & Hasil<br><i style="color:var(--text3)">"AB → Debit" dan "LEH → Kredit"</i>`;document.getElementById('ubtn').textContent='▶ Mula Level 3';document.getElementById('ubtn').className='btn bs3';}
+  document.getElementById('uscr').textContent='Skor Level '+(lv-1)+': '+lvScores[lv-1]+' mata 🎉';
+  setTimeout(()=>{document.getElementById('ulOv').classList.add('hidden');showMotiv(lv-1);},3500);
+}
+function proceedNext(){document.getElementById('ulOv').classList.add('hidden');showMotiv(pendingLv2-1);}
+
+function updUI(){
+  document.getElementById('scoreVal').textContent=score;document.getElementById('comboVal').textContent='x'+combo;
+  document.getElementById('correctVal').textContent=correct;document.getElementById('ileft').textContent=items.length+' item';
+  const c=gcfg(curLv);c.zones.forEach(z=>{const el=document.getElementById('zc-'+z.c);if(el)el.textContent=counts[z.c]||0;});
+}
+function renderCards(){
+  const g=document.getElementById('cgd');g.innerHTML='';
+  items.forEach((item,i)=>{
+    const c=document.createElement('div');c.className='card';c.dataset.idx=i;c.dataset.cat=item.c;c.style.animationDelay=(i*.04)+'s';
+    let inner=`<span class="cemoji2">${item.e}</span><span>${item.l}</span>`;
+    if(curLv===3&&item.s)inner+=`<span class="cside">${item.s}</span>`;
+    c.innerHTML=inner;c.draggable=true;
+    c.addEventListener('dragstart',onDS);c.addEventListener('dragend',onDE);
+    c.addEventListener('touchstart',onTS,{passive:true});c.addEventListener('touchmove',onTM,{passive:false});c.addEventListener('touchend',onTE);
+    g.appendChild(c);
+  });updUI();
+}
+function setupZones(){
+  document.querySelectorAll('.czone').forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('dov');});
+    z.addEventListener('dragleave',()=>z.classList.remove('dov'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('dov');if(!dragCard||!gameActive)return;handleDrop(dragCard,z.dataset.c);});
+  });
+}
+function onDS(e){if(!gameActive)return;dragCard=e.currentTarget;dragCard.classList.add('dragging');e.dataTransfer.effectAllowed='move';}
+function onDE(){if(dragCard)dragCard.classList.remove('dragging');dragCard=null;document.querySelectorAll('.czone').forEach(z=>z.classList.remove('dov'));}
+let tCard=null,tClone=null;
+function onTS(e){if(!gameActive)return;tCard=e.currentTarget;tCard.classList.add('dragging');const t=e.touches[0];tClone=tCard.cloneNode(true);tClone.style.cssText=`position:fixed;z-index:9999;pointer-events:none;opacity:.88;transform:scale(1.08) rotate(2deg);left:${t.clientX-70}px;top:${t.clientY-28}px;`;document.body.appendChild(tClone);}
+function onTM(e){e.preventDefault();if(!tClone)return;const t=e.touches[0];tClone.style.left=(t.clientX-70)+'px';tClone.style.top=(t.clientY-28)+'px';document.querySelectorAll('.czone').forEach(z=>z.classList.remove('dov'));const el=document.elementFromPoint(t.clientX,t.clientY);const z=el?.closest('.czone');if(z)z.classList.add('dov');}
+function onTE(e){document.querySelectorAll('.czone').forEach(z=>z.classList.remove('dov'));if(tClone){tClone.remove();tClone=null;}if(!tCard||!gameActive)return;tCard.classList.remove('dragging');const t=e.changedTouches[0];const el=document.elementFromPoint(t.clientX,t.clientY);const z=el?.closest('.czone');if(z)handleDrop(tCard,z.dataset.c);tCard=null;}
+function handleDrop(card,dropCat){
+  const betul=card.dataset.cat,idx=parseInt(card.dataset.idx);
+  if(dropCat===betul){
+    correct++;counts[betul]=(counts[betul]||0)+1;const pts=10*combo;score+=pts;combo=Math.min(combo+1,8);
+    showToast('✓ +'+pts,'correct');playCorrect();
+    card.remove();items.splice(idx,1);document.querySelectorAll('.card').forEach((c,i)=>c.dataset.idx=i);
+    if(items.length===0){score+=tLeft*2;endGame();}
+  }else{
+    combo=1;score=Math.max(0,score-5);showToast('✗ Salah!','wrong');playWrong();
+    card.style.borderColor='var(--red)';card.style.boxShadow='0 0 14px rgba(217,58,43,.4)';
+    setTimeout(()=>{card.style.borderColor='';card.style.boxShadow='';},700);
+  }updUI();
+}
+function showHint(){
+  if(!gameActive)return;const card=document.querySelector('.card');if(!card)return;
+  score=Math.max(0,score-5);updUI();const c=gcfg(curLv),cat=card.dataset.cat;
+  let txt;if(curLv===3){const it=items[parseInt(card.dataset.idx)];txt=it?it.h:c.hints[cat];}else txt=c.hints[cat];
+  document.getElementById('hbar').innerHTML=`${pAv} <b>Pak Cik Mior kata: ${txt}</b>`;
+}
+function skipCard(){
+  if(!gameActive||items.length===0)return;const card=document.querySelector('.card');if(!card)return;
+  combo=1;updUI();card.style.transition='opacity .2s,transform .2s';card.style.opacity='0';card.style.transform='scale(.8)';
+  setTimeout(()=>{card.remove();items.shift();document.querySelectorAll('.card').forEach((c,i)=>c.dataset.idx=i);if(items.length===0)endGame();updUI();},220);
+}
+let toastT=null;
+function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type||'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',700);}
+
+/* ═══════════════════════════════════════════
+   MINI GAMES ENGINE
+═══════════════════════════════════════════ */
+let mgType=0,mgRunning=false,mgScore=0,mgBonus=0,mgRaf=null;
+const canvas=document.getElementById('mgCanvas');
+const ctx2=canvas.getContext('2d');
+
+function startMiniGame(){
+  document.getElementById('motivOv').classList.add('hidden');
+  document.getElementById('mgOverlay').classList.remove('hidden');
+  document.getElementById('mgResult').classList.add('hidden');
+  mgType=pendingMgType;mgScore=0;mgBonus=0;mgRunning=true;
+  resizeCanvas();
+  if(mgType===1)initRunner();
+  else if(mgType===2)initTap();
+  else initDodge();
+}
+function resizeCanvas(){
+  const wrap=document.querySelector('.mg-canvas-wrap');
+  canvas.width=wrap.clientWidth;canvas.height=wrap.clientHeight;
+}
+function closeMiniGame(){
+  mgRunning=false;cancelAnimationFrame(mgRaf);
+  document.getElementById('mgOverlay').classList.add('hidden');
+  score+=mgBonus;updUI();
+  // proceed
+  if(pendingNextLv>0)startLevel(pendingNextLv);
+  else document.getElementById('startOv').classList.remove('hidden');
+}
+function retryMiniGame(){
+  document.getElementById('mgResult').classList.add('hidden');
+  mgScore=0;mgBonus=0;mgRunning=true;
+  resizeCanvas();
+  if(mgType===1)initRunner();else if(mgType===2)initTap();else initDodge();
+}
+function endMiniGame(win){
+  mgRunning=false;cancelAnimationFrame(mgRaf);
+  mgBonus=win?mgScore:Math.floor(mgScore*.5);
+  document.getElementById('mgResIcon').textContent=win?'🎉':'😅';
+  document.getElementById('mgResTitle').textContent=win?'Tahniah, '+pName+'!':'Cuba Lagi!';
+  document.getElementById('mgResScore').textContent='+'+mgBonus+' Mata Bonus Ditambah!';
+  document.getElementById('mgResult').classList.remove('hidden');
+  if(win)playLvUp();else playGO();
+}
+function updMgInfo(){document.getElementById('mgInfo').textContent='Mata: '+mgScore;}
+
+/* ─── MINI GAME 1: RUNNER ─── */
+let runner={},rObstacles=[],rCoins=[],rGround,rTimer,rSpeed,rFrame;
+function initRunner(){
+  document.getElementById('mgTitle').textContent='🏃 Runner — Lompat & Kutip Duit!';
+  const W=canvas.width,H=canvas.height;
+  rGround=H*.72;rSpeed=4;rFrame=0;rTimer=1200; // ~20 seconds at 60fps
+  runner={x:W*.12,y:rGround,w:44,h:52,vy:0,onGround:true,emoji:'👨‍🍳'};
+  rObstacles=[];rCoins=[];
+  document.removeEventListener('keydown',rJump);document.removeEventListener('touchstart',rJump);canvas.removeEventListener('click',rJump);
+  document.addEventListener('keydown',rJump);document.addEventListener('touchstart',rJump,{passive:true});canvas.addEventListener('click',rJump);
+  cancelAnimationFrame(mgRaf);runnerLoop();
+}
+function rJump(e){
+  if(e.type==='keydown'&&e.code!=='Space'&&e.code!=='ArrowUp')return;
+  if(!mgRunning)return;
+  if(runner.onGround){runner.vy=-16;runner.onGround=false;beep(440,'sine',.15,.15);}
+}
+function runnerLoop(){
+  if(!mgRunning)return;
+  mgRaf=requestAnimationFrame(runnerLoop);
+  const W=canvas.width,H=canvas.height;
+  ctx2.clearRect(0,0,W,H);
+  // sky
+  const sky=ctx2.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#1a0a00');sky.addColorStop(1,'#3D1500');
+  ctx2.fillStyle=sky;ctx2.fillRect(0,0,W,H);
+  // stars
+  ctx2.fillStyle='rgba(255,255,200,.6)';
+  for(let i=0;i<20;i++){ctx2.fillRect((i*137+rFrame*.3)%W,i*19%40+10,2,2);}
+  // ground
+  ctx2.fillStyle='#8B5E3C';ctx2.fillRect(0,rGround+runner.h,W,H-rGround-runner.h);
+  ctx2.fillStyle='#6B4030';ctx2.fillRect(0,rGround+runner.h,W,6);
+  // road markings
+  ctx2.fillStyle='rgba(255,200,100,.2)';
+  for(let i=0;i<5;i++){const x=(i*220-(rFrame*rSpeed*2)%220+W)%W;ctx2.fillRect(x,rGround+runner.h+10,80,4);}
+  // timer bar
+  const tpct=rTimer/1200;
+  ctx2.fillStyle='rgba(0,0,0,.4)';ctx2.fillRect(W*.05,14,W*.9,12);
+  ctx2.fillStyle=tpct>.4?'#3DAA5C':'#D93A2B';ctx2.fillRect(W*.05,14,W*.9*tpct,12);
+  ctx2.fillStyle='#fff';ctx2.font='bold 11px Nunito';ctx2.textAlign='left';ctx2.fillText('⏱ '+Math.ceil(rTimer/60)+'s',W*.06,26);
+  // physics
+  runner.vy+=.75;runner.y+=runner.vy;
+  if(runner.y>=rGround){runner.y=rGround;runner.vy=0;runner.onGround=true;}
+  // spawn obstacles
+  rFrame++;if(rFrame%Math.max(55,90-Math.floor(rFrame/200)*5)===0){
+    const h=Math.random()>.4?50:80;rObstacles.push({x:W+20,y:rGround+runner.h-h,w:28,h,label:['💸','📋','🏧','🧾'][Math.floor(Math.random()*4)]});
+  }
+  if(rFrame%70===0){rCoins.push({x:W+20,y:rGround-60-Math.random()*60,r:18,label:['💰','🪙','💵'][Math.floor(Math.random()*3)],alive:true});}
+  // obstacles
+  rObstacles.forEach((ob,i)=>{ob.x-=rSpeed;ctx2.font='28px serif';ctx2.textAlign='center';ctx2.fillText(ob.label,ob.x+ob.w/2,ob.y+ob.h-4);
+    if(ob.x+ob.w<0){rObstacles.splice(i,1);return;}
+    if(runner.x+runner.w-10>ob.x+6&&runner.x+10<ob.x+ob.w-6&&runner.y+runner.h-8>ob.y+6&&runner.y+8<ob.y+ob.h){endMiniGame(false);return;}
+  });
+  // coins
+  rCoins.forEach((co,i)=>{if(!co.alive)return;co.x-=rSpeed;ctx2.font='28px serif';ctx2.textAlign='center';ctx2.fillText(co.label,co.x,co.y+14);
+    if(co.x<0){rCoins.splice(i,1);return;}
+    const dx=runner.x+runner.w/2-co.x,dy=runner.y+runner.h/2-co.y;
+    if(Math.sqrt(dx*dx+dy*dy)<30){co.alive=false;mgScore+=15;updMgInfo();rCoins.splice(i,1);beep(880,'sine',.2,.15);}
+  });
+  // draw runner
+  ctx2.font='40px serif';ctx2.textAlign='center';
+  const bob=runner.onGround?Math.sin(rFrame*.25)*3:0;
+  ctx2.fillText(runner.emoji,runner.x+runner.w/2,runner.y+runner.h-4+bob);
+  // score
+  ctx2.fillStyle='rgba(255,255,255,.9)';ctx2.font='bold 14px Fredoka One,cursive';ctx2.textAlign='right';ctx2.fillText('💰 '+mgScore,W-16,36);
+  // countdown
+  rTimer--;rSpeed=4+rFrame/600;
+  if(rTimer<=0){mgScore+=50;endMiniGame(true);}
+}
+
+/* ─── MINI GAME 2: TAP ─── */
+let tapItems=[],tapTimer,tapFrame2,tapSpawn;
+const TAP_CORRECT=['💵','🏗️','🌾','🛒','👨‍🍳','🤝','🍚','💡'];
+const TAP_WRONG=['📋','🏧','💳','🧾','📑','❌','💸','🚫'];
+function initTap(){
+  document.getElementById('mgTitle').textContent='👆 Tap Betul — Tepuk Aset & Hasil!';
+  tapItems=[];tapTimer=1500;tapFrame2=0;tapSpawn=0;
+  canvas.removeEventListener('click',tapHandler);canvas.removeEventListener('touchstart',tapHandler);
+  canvas.addEventListener('click',tapHandler);canvas.addEventListener('touchstart',tapHandlerT,{passive:false});
+  cancelAnimationFrame(mgRaf);tapLoop();
+}
+function tapHandler(e){if(!mgRunning)return;const r=canvas.getBoundingClientRect();handleTapAt(e.clientX-r.left,e.clientY-r.top);}
+function tapHandlerT(e){if(!mgRunning)return;e.preventDefault();const r=canvas.getBoundingClientRect();handleTapAt(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top);}
+function handleTapAt(mx,my){
+  tapItems.forEach((it,i)=>{if(!it.alive)return;const dx=mx-it.x,dy=my-it.y;if(dx*dx+dy*dy<it.r*it.r*1.3){
+    if(it.good){mgScore+=20;updMgInfo();it.alive=false;it.hit='✓';it.hitColor='#3DAA5C';beep(880,'sine',.2,.2);}
+    else{mgScore=Math.max(0,mgScore-10);updMgInfo();it.alive=false;it.hit='✗';it.hitColor='#D93A2B';beep(220,'sawtooth',.2,.15);}
+  }});
+}
+function tapLoop(){
+  if(!mgRunning)return;
+  mgRaf=requestAnimationFrame(tapLoop);
+  const W=canvas.width,H=canvas.height;
+  ctx2.clearRect(0,0,W,H);
+  const bg=ctx2.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a1a2a');bg.addColorStop(1,'#0a2a1a');
+  ctx2.fillStyle=bg;ctx2.fillRect(0,0,W,H);
+  tapFrame2++;
+  // timer
+  const tp=tapTimer/1500;ctx2.fillStyle='rgba(0,0,0,.4)';ctx2.fillRect(W*.05,12,W*.9,12);
+  ctx2.fillStyle=tp>.4?'#3DAA5C':'#D93A2B';ctx2.fillRect(W*.05,12,W*.9*tp,12);
+  ctx2.fillStyle='#fff';ctx2.font='bold 11px Nunito';ctx2.textAlign='left';ctx2.fillText('⏱ '+Math.ceil(tapTimer/60)+'s',W*.06,24);
+  // instructions
+  ctx2.fillStyle='rgba(255,255,255,.5)';ctx2.font='bold 11px Nunito';ctx2.textAlign='center';ctx2.fillText('Tepuk 💰 Aset, Hasil & Belanja | Elak 💸 Liabiliti',W/2,40);
+  // spawn
+  tapSpawn++;if(tapSpawn>Math.max(28,50-Math.floor(tapFrame2/300)*3)){
+    const good=Math.random()>.4;
+    const em=good?TAP_CORRECT[Math.floor(Math.random()*TAP_CORRECT.length)]:TAP_WRONG[Math.floor(Math.random()*TAP_WRONG.length)];
+    tapItems.push({x:W*.08+Math.random()*(W*.84),y:H*.1+Math.random()*(H*.72),r:28,emoji:em,good,alive:true,life:220,hit:null,hitColor:'#fff'});
+    tapSpawn=0;
+  }
+  // draw items
+  tapItems=tapItems.filter(it=>it.life>0||(it.hit&&it.life>-30));
+  tapItems.forEach(it=>{
+    if(it.hit){ctx2.fillStyle=it.hitColor;ctx2.font='bold 22px Nunito';ctx2.textAlign='center';ctx2.fillText(it.hit,it.x,it.y);it.life--;return;}
+    it.life--;const alpha=Math.min(1,it.life/30);
+    ctx2.globalAlpha=alpha;
+    // glow
+    const col=it.good?'rgba(61,170,92,.3)':'rgba(217,58,43,.3)';
+    const grd=ctx2.createRadialGradient(it.x,it.y,0,it.x,it.y,it.r*1.5);grd.addColorStop(0,col);grd.addColorStop(1,'transparent');
+    ctx2.fillStyle=grd;ctx2.beginPath();ctx2.arc(it.x,it.y,it.r*1.5,0,Math.PI*2);ctx2.fill();
+    // circle
+    ctx2.fillStyle=it.good?'rgba(61,170,92,.2)':'rgba(217,58,43,.2)';ctx2.strokeStyle=it.good?'#3DAA5C':'#D93A2B';ctx2.lineWidth=2.5;
+    ctx2.beginPath();ctx2.arc(it.x,it.y,it.r,0,Math.PI*2);ctx2.fill();ctx2.stroke();
+    ctx2.font=`${it.r*1.2}px serif`;ctx2.textAlign='center';ctx2.fillStyle='#fff';ctx2.fillText(it.emoji,it.x,it.y+it.r*.45);
+    ctx2.globalAlpha=1;
+  });
+  // score
+  ctx2.fillStyle='rgba(255,255,255,.9)';ctx2.font='bold 15px Fredoka One,cursive';ctx2.textAlign='right';ctx2.fillText('⭐ '+mgScore,W-16,36);
+  tapTimer--;if(tapTimer<=0){mgScore+=30;endMiniGame(true);}
+}
+
+/* ─── MINI GAME 3: DODGE ─── */
+let dodger={},dFalling=[],dTimer2,dFrame3;
+function initDodge(){
+  document.getElementById('mgTitle').textContent='💨 Dodge — Elak Hutang, Kutip Untung!';
+  const W=canvas.width,H=canvas.height;
+  dodger={x:W/2,y:H*.78,w:48,h:52,vx:0,speed:6,emoji:pAv||'🧑‍🎓'};
+  dFalling=[];dTimer2=1400;dFrame3=0;
+  document.removeEventListener('keydown',dKey);document.removeEventListener('keyup',dKeyU);
+  document.addEventListener('keydown',dKey);document.addEventListener('keyup',dKeyU);
+  canvas.removeEventListener('touchstart',dTouchS);canvas.removeEventListener('touchmove',dTouchM);canvas.removeEventListener('touchend',dTouchE);
+  canvas.addEventListener('touchstart',dTouchS,{passive:true});canvas.addEventListener('touchmove',dTouchM,{passive:false});canvas.addEventListener('touchend',dTouchE,{passive:true});
+  let dKeys={};function dKey(e){dKeys[e.code]=true;}function dKeyU(e){dKeys[e.code]=false;}
+  let dTX=null;function dTouchS(e){dTX=e.touches[0].clientX;}
+  function dTouchM(e){e.preventDefault();if(dTX!==null){const dx=e.touches[0].clientX-dTX;dodger.x=Math.max(dodger.w/2,Math.min(W-dodger.w/2,dodger.x+dx*1.4));dTX=e.touches[0].clientX;}}
+  function dTouchE(){dTX=null;}
+  // use closure for keys
+  window._dKeys=dKeys;
+  cancelAnimationFrame(mgRaf);dodgeLoop();
+}
+function dKey(e){if(window._dKeys)window._dKeys[e.code]=true;}
+function dKeyU(e){if(window._dKeys)window._dKeys[e.code]=false;}
+let _dTX=null;
+function dTouchS(e){_dTX=e.touches[0].clientX;}
+function dTouchM(e){e.preventDefault();if(_dTX!==null){const W=canvas.width;const dx=e.touches[0].clientX-_dTX;dodger.x=Math.max(dodger.w/2,Math.min(W-dodger.w/2,dodger.x+dx*1.4));_dTX=e.touches[0].clientX;}}
+function dTouchE(){_dTX=null;}
+const D_BAD=['📋','💸','🏧','💳','🧾','📑'];
+const D_GOOD=['💰','💵','🪙','⭐','🏆','🎯'];
+function dodgeLoop(){
+  if(!mgRunning)return;
+  mgRaf=requestAnimationFrame(dodgeLoop);
+  const W=canvas.width,H=canvas.height;
+  ctx2.clearRect(0,0,W,H);
+  const bg2=ctx2.createLinearGradient(0,0,0,H);bg2.addColorStop(0,'#0a0a2a');bg2.addColorStop(1,'#1a0a2a');
+  ctx2.fillStyle=bg2;ctx2.fillRect(0,0,W,H);
+  dFrame3++;
+  // timer
+  const tp2=dTimer2/1400;ctx2.fillStyle='rgba(0,0,0,.4)';ctx2.fillRect(W*.05,12,W*.9,12);
+  ctx2.fillStyle=tp2>.4?'#3DAA5C':'#D93A2B';ctx2.fillRect(W*.05,12,W*.9*tp2,12);
+  ctx2.fillStyle='#fff';ctx2.font='bold 11px Nunito';ctx2.textAlign='left';ctx2.fillText('⏱ '+Math.ceil(dTimer2/60)+'s',W*.06,24);
+  ctx2.textAlign='center';ctx2.fillStyle='rgba(255,255,255,.45)';ctx2.font='bold 10px Nunito';ctx2.fillText('Gerak kiri/kanan | Elak 💸 Hutang | Kutip 💰 Untung',W/2,40);
+  // keyboard move
+  const dk=window._dKeys||{};
+  if(dk['ArrowLeft']||dk['KeyA'])dodger.x-=dodger.speed;
+  if(dk['ArrowRight']||dk['KeyD'])dodger.x+=dodger.speed;
+  dodger.x=Math.max(dodger.w/2,Math.min(W-dodger.w/2,dodger.x));
+  // spawn
+  if(dFrame3%Math.max(22,38-Math.floor(dFrame3/200)*2)===0){
+    const good=Math.random()>.5;
+    const em=good?D_GOOD[Math.floor(Math.random()*D_GOOD.length)]:D_BAD[Math.floor(Math.random()*D_BAD.length)];
+    const spd=2+Math.random()*2+dFrame3/400;
+    dFalling.push({x:W*.05+Math.random()*(W*.9),y:-30,r:22,emoji:em,good,vy:spd,alive:true});
+  }
+  // falling items
+  dFalling=dFalling.filter(it=>it.alive&&it.y<H+50);
+  dFalling.forEach(it=>{
+    it.y+=it.vy;
+    ctx2.font='36px serif';ctx2.textAlign='center';ctx2.fillText(it.emoji,it.x,it.y);
+    // glow
+    ctx2.globalAlpha=.2;const gc2=it.good?'rgba(61,170,92,1)':'rgba(217,58,43,1)';
+    ctx2.fillStyle=gc2;ctx2.beginPath();ctx2.arc(it.x,it.y-8,it.r,0,Math.PI*2);ctx2.fill();ctx2.globalAlpha=1;
+    // collision
+    const dx=dodger.x-it.x,dy=(dodger.y+dodger.h/2)-(it.y-8);
+    if(dx*dx+dy*dy<(it.r+20)*(it.r+20)){
+      it.alive=false;
+      if(it.good){mgScore+=20;updMgInfo();beep(880,'sine',.2,.2);}
+      else{mgScore=Math.max(0,mgScore-15);updMgInfo();beep(200,'sawtooth',.25,.2);
+        // flash red
+        ctx2.fillStyle='rgba(217,58,43,.25)';ctx2.fillRect(0,0,W,H);}
+    }
+  });
+  // draw dodger
+  ctx2.font='42px serif';ctx2.textAlign='center';
+  const bob2=Math.sin(dFrame3*.2)*2;
+  ctx2.fillText(dodger.emoji,dodger.x,dodger.y+dodger.h*.5+bob2);
+  // shadow
+  ctx2.fillStyle='rgba(0,0,0,.3)';ctx2.beginPath();ctx2.ellipse(dodger.x,dodger.y+dodger.h-4,18,6,0,0,Math.PI*2);ctx2.fill();
+  // score display
+  ctx2.fillStyle='rgba(255,255,255,.9)';ctx2.font='bold 15px Fredoka One,cursive';ctx2.textAlign='right';ctx2.fillText('⭐ '+mgScore,W-16,36);
+  dTimer2--;if(dTimer2<=0){mgScore+=40;endMiniGame(true);}
+}
+
+/* ═══ INIT ═══ */
+document.querySelectorAll('.lvtab').forEach(p=>{if(!lvUnlocked[parseInt(p.dataset.lv)])p.classList.add('locked');});
+startLevel(1);clearInterval(timerInt);gameActive=false;
+
+/* ═══ DOWNLOAD MODAL JS ═══ */
+function openDlModal(){
+  document.getElementById('dlModal').classList.remove('hidden');
+  // Set current URL
+  const url=window.location.href;
+  document.getElementById('shareUrlBox').textContent='🔗 '+url;
+  document.getElementById('shareText').textContent='🏪 Cuba game perakaunan ni! "Warung Pak Cik Mior" — belajar sambil main, sesuai untuk Tingkatan 4 Bab 3. Ada mini game lagi! 🎮\n\n'+url;
+}
+function closeDlModal(){document.getElementById('dlModal').classList.add('hidden');}
+function closeDlModalBg(e){if(e.target===document.getElementById('dlModal'))closeDlModal();}
+function dlTab(tab){
+  document.querySelectorAll('.dl-tabs .dl-tab').forEach((t,i)=>{
+    const tabs=['install','features','share'];t.classList.toggle('active',tabs[i]===tab);
+  });
+  document.querySelectorAll('[id^="pane-"]').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pane-'+tab).classList.add('active');
+}
+function osTab(os){
+  document.querySelectorAll('#pane-install .dl-tabs .dl-tab').forEach((t,i)=>{
+    const tabs=['android','ios','pc'];t.classList.toggle('active',tabs[i]===os);
+  });
+  document.querySelectorAll('[id^="os-"]').forEach(p=>p.classList.remove('active'));
+  document.getElementById('os-'+os).classList.add('active');
+}
+function downloadZip(){
+  const a=document.createElement('a');a.href='warung-pakcik-mior.zip';a.download='warung-pakcik-mior.zip';a.click();
+}
+function copyUrl(){
+  const url=window.location.href;
+  navigator.clipboard.writeText(url).then(()=>{
+    const m=document.getElementById('copiedMsg');m.textContent='✅ Link disalin!';
+    setTimeout(()=>m.textContent='',2000);
+  }).catch(()=>{
+    const m=document.getElementById('copiedMsg');m.textContent='📋 Salin manual: '+url;
+  });
+}
+function shareWa(){const url=window.location.href;window.open('https://wa.me/?text='+encodeURIComponent('🏪 Cuba game perakaunan ni! "Warung Pak Cik Mior" — belajar sambil main, sesuai untuk Tingkatan 4 Bab 3. Ada mini game lagi! 🎮\n\n'+url),'_blank');}
+function shareTg(){const url=window.location.href;window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('🏪 "Warung Pak Cik Mior" — Game Perakaunan T4 Bab 3. Belajar sambil main!'),'_blank');}
+function shareNative(){
+  const url=window.location.href;
+  if(navigator.share){navigator.share({title:'Warung Pak Cik Mior',text:'🏪 Game Perakaunan Tingkatan 4 Bab 3 — Belajar sambil main!',url}).catch(()=>{});}
+  else copyUrl();
+}
+function shareUrl(){window.open(window.location.href,'_blank');}
+
+</script>
+
+<!-- DOWNLOAD MODAL -->
+<div class="dl-modal hidden" id="dlModal" onclick="closeDlModalBg(event)">
+  <div class="dl-sheet" id="dlSheet">
+    <div class="dl-handle"></div>
+    <div class="dl-head">
+      <div class="dl-head-title">📲 Warung Pak Cik Mior</div>
+      <button class="dl-close" onclick="closeDlModal()">✕</button>
+    </div>
+    <div class="dl-body">
+      <!-- TABS -->
+      <div class="dl-tabs">
+        <button class="dl-tab active" onclick="dlTab('install')">⬇️ Install</button>
+        <button class="dl-tab" onclick="dlTab('features')">✨ Ciri-ciri</button>
+        <button class="dl-tab" onclick="dlTab('share')">🔗 Kongsi</button>
+      </div>
+
+      <!-- INSTALL PANE -->
+      <div class="dl-pane active" id="pane-install">
+        <div class="dl-tabs" style="margin-top:0;margin-bottom:12px;">
+          <button class="dl-tab active" onclick="osTab('android')">🤖 Android</button>
+          <button class="dl-tab" onclick="osTab('ios')">🍎 iPhone</button>
+          <button class="dl-tab" onclick="osTab('pc')">💻 Komputer</button>
+        </div>
+        <!-- Android -->
+        <div id="os-android" class="dl-pane active">
+          <div class="install-steps">
+            <div class="istep"><div class="istep-num">1</div><div class="istep-text"><b>Buka Chrome</b>Pastikan guna pelayar Chrome di Android kamu.</div></div>
+            <div class="istep"><div class="istep-num">2</div><div class="istep-text"><b>Ketuk menu ⋮</b>Ketuk tiga titik di penjuru kanan atas.</div></div>
+            <div class="istep"><div class="istep-num">3</div><div class="istep-text"><b>Pilih "Tambah ke Skrin Utama"</b>App akan dipasang seperti aplikasi biasa!</div></div>
+            <div class="istep"><div class="istep-num">4</div><div class="istep-text"><b>Ketuk "Tambah" / "Install"</b>Icon Pak Cik Mior akan muncul di homescreen! 🎉</div></div>
+          </div>
+          <button class="dl-btn-main" onclick="shareUrl()">🚀 Buka dalam Chrome</button>
+        </div>
+        <!-- iOS -->
+        <div id="os-ios" class="dl-pane">
+          <div class="install-steps">
+            <div class="istep"><div class="istep-num">1</div><div class="istep-text"><b>Buka Safari</b>Mesti guna Safari — Chrome iOS tak support install.</div></div>
+            <div class="istep"><div class="istep-num">2</div><div class="istep-text"><b>Ketuk butang Kongsi 📤</b>Butang di bahagian bawah tengah browser.</div></div>
+            <div class="istep"><div class="istep-num">3</div><div class="istep-text"><b>Pilih "Add to Home Screen"</b>Scroll ke bawah dalam menu kongsi.</div></div>
+            <div class="istep"><div class="istep-num">4</div><div class="istep-text"><b>Ketuk "Add"</b>Icon Pak Cik Mior akan muncul di homescreen! 🎉</div></div>
+          </div>
+          <button class="dl-btn-main" onclick="copyUrl()">📋 Salin Link untuk Safari</button>
+        </div>
+        <!-- PC -->
+        <div id="os-pc" class="dl-pane">
+          <div class="install-steps">
+            <div class="istep"><div class="istep-num">1</div><div class="istep-text"><b>Buka Chrome / Edge</b>Pelayar lain mungkin tak support install PWA.</div></div>
+            <div class="istep"><div class="istep-num">2</div><div class="istep-text"><b>Klik ikon ⊕ di address bar</b>Atau pergi ke menu → "Install Warung Pak Cik Mior".</div></div>
+            <div class="istep"><div class="istep-num">3</div><div class="istep-text"><b>Klik "Install"</b>App akan dibuka dalam tetingkap tersendiri!</div></div>
+            <div class="istep"><div class="istep-num">4</div><div class="istep-text"><b>Alternatif: Muat turun ZIP</b>Ekstrak dan buka index.html terus dalam browser.</div></div>
+          </div>
+          <button class="dl-btn-main" onclick="downloadZip()">⬇️ Muat Turun Fail ZIP</button>
+        </div>
+      </div>
+
+      <!-- FEATURES PANE -->
+      <div class="dl-pane" id="pane-features">
+        <div class="feat-grid">
+          <div class="feat-card"><div class="feat-icon">🎮</div><div class="feat-title">3 Level Utama</div><div class="feat-desc">Drag & drop kategori perakaunan — Aset, Liabiliti, Ekuiti, Debit, Kredit</div></div>
+          <div class="feat-card"><div class="feat-icon">🏃</div><div class="feat-title">3 Mini Game</div><div class="feat-desc">Runner, Tap Betul & Dodge — muncul lepas setiap level!</div></div>
+          <div class="feat-card"><div class="feat-icon">👨‍🍳</div><div class="feat-title">Watak Hidup</div><div class="feat-desc">Pak Cik Mior ada dialog, personalised dengan nama kamu!</div></div>
+          <div class="feat-card"><div class="feat-icon">📚</div><div class="feat-title">Nota Ringkas</div><div class="feat-desc">ABT, ABB, UB, Persamaan Perakaunan — ikut silibus T4</div></div>
+          <div class="feat-card"><div class="feat-icon">🔥</div><div class="feat-title">Kuota Motivasi</div><div class="feat-desc">"Orang lain dah jauh jalan…" — 3 kuota api lepas setiap level</div></div>
+          <div class="feat-card"><div class="feat-icon">🎵</div><div class="feat-title">Bunyi & Kombo</div><div class="feat-desc">Sistem kombo x8, bunyi pixel, hint Pak Cik Mior</div></div>
+          <div class="feat-card"><div class="feat-icon">📱</div><div class="feat-title">Mobile Friendly</div><div class="feat-desc">Boleh install di homescreen Android & iPhone — guna tanpa internet!</div></div>
+          <div class="feat-card"><div class="feat-icon">🆓</div><div class="feat-title">100% Percuma</div><div class="feat-desc">Tiada iklan, tiada daftar, terus main. Selamat untuk pelajar!</div></div>
+        </div>
+      </div>
+
+      <!-- SHARE PANE -->
+      <div class="dl-pane" id="pane-share">
+        <p style="font-size:12px;color:var(--text3);font-weight:700;margin-bottom:10px;text-align:center">Kongsi dengan kawan-kawan kamu! 🎉</p>
+        <div class="share-url" id="shareUrlBox" onclick="copyUrl()">🔗 Ketuk untuk salin link</div>
+        <div style="height:8px"></div>
+        <div class="share-btns">
+          <button class="share-btn sb-wa" onclick="shareWa()">💬 WhatsApp</button>
+          <button class="share-btn sb-tg" onclick="shareTg()">✈️ Telegram</button>
+          <button class="share-btn sb-copy" onclick="copyUrl()">📋 Salin Link</button>
+          <button class="share-btn sb-native" onclick="shareNative()">📤 Kongsi...</button>
+        </div>
+        <div class="share-copied" id="copiedMsg"></div>
+        <div style="margin-top:12px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;text-align:center;">
+          <div style="font-size:11px;font-weight:800;color:var(--text3);margin-bottom:4px">TEKS CADANGAN</div>
+          <div style="font-size:12px;color:var(--text2);font-weight:600;line-height:1.6" id="shareText">🏪 Cuba game perakaunan ni! "Warung Pak Cik Mior" — belajar sambil main, sesuai untuk Tingkatan 4 Bab 3. Ada mini game lagi! 🎮</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
